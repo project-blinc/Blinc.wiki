@@ -1,1 +1,53 @@
-Welcome to the Blinc wiki!
+# Blinc UI Framework
+
+A GPU-accelerated, reactive UI framework for Rust.
+
+## Documentation
+
+- [Introduction](Introduction)
+
+### Getting Started
+
+- [Installation](Installation)
+- [Your First App](Your-First-App)
+- [Project Structure](Project-Structure)
+
+### Core Concepts
+
+- [Elements & Layout](Elements-Layout)
+- [Styling & Materials](Styling-Materials)
+- [Event Handling](Event-Handling)
+- [State Management](State-Management)
+
+### Animation
+
+- [Spring Physics](Spring-Physics)
+- [Keyframe Timelines](Keyframe-Timelines)
+- [Motion Containers](Motion-Containers)
+
+### Components
+
+- [BlincComponent Macro](BlincComponent-Macro)
+- [Building Reusable Components](Building-Reusable-Components)
+
+### Widgets
+
+- [Buttons & Inputs](Buttons-Inputs)
+- [Scroll Containers](Scroll-Containers)
+- [Canvas Drawing](Canvas-Drawing)
+- [Images & SVG](Images-SVG)
+
+### Advanced
+
+- [Overlay System](Overlay-System)
+- [Custom State Machines](Custom-State-Machines)
+- [Performance Tips](Performance-Tips)
+
+### Architecture
+
+- [Overview](Overview)
+- [GPU Rendering](GPU-Rendering)
+- [Reactive State](Reactive-State)
+- [Layout & Diff](Layout-Diff)
+- [Animation System](Animation-System)
+- [Stateful Elements & FSM](Stateful-Elements-FSM)
