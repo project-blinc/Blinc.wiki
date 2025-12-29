@@ -12,6 +12,7 @@
 
 - [Elements & Layout](Elements-Layout)
 - [Styling & Materials](Styling-Materials)
+- [Theming](Theming)
 - [Event Handling](Event-Handling)
 - [State Management](State-Management)
 
