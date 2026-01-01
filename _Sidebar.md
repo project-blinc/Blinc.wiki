@@ -33,6 +33,7 @@
 - [Scroll Containers](Scroll-Containers)
 - [Canvas Drawing](Canvas-Drawing)
 - [Images & SVG](Images-SVG)
+- [Markdown Rendering](Markdown-Rendering)
 
 **Advanced**
 
