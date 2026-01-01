@@ -30,6 +30,7 @@
 **Widgets**
 
 - [Buttons & Inputs](Buttons-Inputs)
+- [Text & Rich Text](Text-Rich-Text)
 - [Scroll Containers](Scroll-Containers)
 - [Canvas Drawing](Canvas-Drawing)
 - [Images & SVG](Images-SVG)
