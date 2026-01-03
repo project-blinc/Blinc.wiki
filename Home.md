@@ -16,6 +16,7 @@ A GPU-accelerated, reactive UI framework for Rust.
 
 - [Elements & Layout](Elements-Layout)
 - [Styling & Materials](Styling-Materials)
+- [CSS Styling](CSS-Styling)
 - [Theming](Theming)
 - [Event Handling](Event-Handling)
 - [State Management](State-Management)
