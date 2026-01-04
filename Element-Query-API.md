@@ -166,21 +166,57 @@ On-ready callbacks:
 
 ---
 
+## Querying in Event Handlers
+
+Inside event handlers, use the global `query()` function to get an `ElementHandle`:
+
+```rust
+use blinc_layout::prelude::*;
+
+div()
+    .on_click(|_| {
+        // query() returns Option<ElementHandle> - None if element doesn't exist
+        if let Some(handle) = query("my-element") {
+            handle.scroll_into_view();
+            handle.focus();
+        }
+    })
+```
+
+The `query()` function uses the global `BlincContextState` internally, so you don't need to capture any context or registry in your closures.
+
+For simple operations like scroll and focus without needing the full handle:
+
+```rust
+use blinc_core::BlincContextState;
+
+div()
+    .on_click(|_| {
+        // Direct access for simple operations
+        if let Some(ctx) = BlincContextState::try_get() {
+            ctx.scroll_element_into_view("my-element");
+            ctx.set_focus(Some("my-input"));
+        }
+    })
+```
+
+---
+
 ## Use Cases
 
 ### Scroll to Element on Action
 
 ```rust
 fn scrollable_list(ctx: &WindowedContext) -> impl ElementBuilder {
-    let ctx_scroll = ctx.clone();
-
     div()
         .flex_col()
         .child(
             div()
-                .on_click(move |_| {
-                    // Scroll to bottom of list
-                    ctx_scroll.query("list-bottom").scroll_into_view();
+                .on_click(|_| {
+                    // Use query() to get handle and scroll
+                    if let Some(handle) = query("list-bottom") {
+                        handle.scroll_into_view();
+                    }
                 })
                 .child(text("Jump to Bottom"))
         )
@@ -207,8 +243,6 @@ fn scrollable_list(ctx: &WindowedContext) -> impl ElementBuilder {
 
 ```rust
 fn login_form(ctx: &WindowedContext) -> impl ElementBuilder {
-    let ctx_focus = ctx.clone();
-
     div()
         .flex_col()
         .gap(16.0)
@@ -221,17 +255,21 @@ fn login_form(ctx: &WindowedContext) -> impl ElementBuilder {
             text_input(ctx.use_state_keyed::<TextInputState>("password"))
                 .id("password-input")
                 .placeholder("Password")
-                .on_key_down(move |evt| {
+                .on_key_down(|evt| {
                     if evt.key_code == 9 && evt.shift {  // Shift+Tab
-                        ctx_focus.query("username-input").focus();
+                        if let Some(handle) = query("username-input") {
+                            handle.focus();
+                        }
                     }
                 })
         )
         .child(
             div()
-                .on_click(move |_| {
+                .on_click(|_| {
                     // Focus username on form reset
-                    ctx_focus.query("username-input").focus();
+                    if let Some(handle) = query("username-input") {
+                        handle.focus();
+                    }
                 })
                 .child(text("Reset"))
         )
@@ -243,11 +281,11 @@ fn login_form(ctx: &WindowedContext) -> impl ElementBuilder {
 ```rust
 fn responsive_card(ctx: &WindowedContext) -> impl ElementBuilder {
     let card_width = ctx.use_signal(0.0f32);
-    let ctx_measure = ctx.clone();
 
     // Register callback to measure after layout
     ctx.query("adaptive-card").on_ready(move |bounds| {
-        ctx_measure.set(card_width, bounds.width);
+        // on_ready callback has access to bounds directly
+        println!("Card width: {}", bounds.width);
     });
 
     let width = ctx.get(card_width).unwrap_or(0.0);
@@ -271,7 +309,6 @@ Use `mark_visual_dirty` for visual-only changes that don't affect layout:
 
 ```rust
 fn highlight_on_selection(ctx: &WindowedContext, selected_id: Option<&str>) -> impl ElementBuilder {
-    let ctx_highlight = ctx.clone();
     let selected = selected_id.map(|s| s.to_string());
 
     div()
@@ -279,7 +316,6 @@ fn highlight_on_selection(ctx: &WindowedContext, selected_id: Option<&str>) -> i
         .children(["item-a", "item-b", "item-c"].iter().map(|id| {
             let is_selected = selected.as_deref() == Some(*id);
             let id_string = id.to_string();
-            let ctx_click = ctx_highlight.clone();
 
             div()
                 .id(*id)
@@ -291,10 +327,12 @@ fn highlight_on_selection(ctx: &WindowedContext, selected_id: Option<&str>) -> i
                 })
                 .on_click(move |_| {
                     // Visual-only update - skips layout recomputation
-                    ctx_click.query(&id_string).mark_visual_dirty(
-                        RenderProps::default()
-                            .with_background(Color::rgba(0.2, 0.5, 1.0, 0.3).into())
-                    );
+                    if let Some(handle) = query(&id_string) {
+                        handle.mark_visual_dirty(
+                            RenderProps::default()
+                                .with_background(Color::rgba(0.2, 0.5, 1.0, 0.3).into())
+                        );
+                    }
                 })
                 .child(text(*id))
         }))
@@ -306,7 +344,6 @@ fn highlight_on_selection(ctx: &WindowedContext, selected_id: Option<&str>) -> i
 ```rust
 fn carousel(ctx: &WindowedContext, items: &[String]) -> impl ElementBuilder {
     let current_index = ctx.use_signal(0usize);
-    let ctx_nav = ctx.clone();
 
     div()
         .flex_col()
@@ -335,18 +372,17 @@ fn carousel(ctx: &WindowedContext, items: &[String]) -> impl ElementBuilder {
                 .justify_center()
                 .gap(8.0)
                 .children((0..items.len()).map(|i| {
-                    let ctx_dot = ctx_nav.clone();
                     div()
                         .circle(8.0)
                         .bg(Color::WHITE.with_alpha(0.5))
                         .on_click(move |_| {
-                            ctx_dot.set(current_index, i);
-                            ctx_dot.query(&format!("slide-{}", i)).scroll_into_view();
+                            if let Some(handle) = query(&format!("slide-{}", i)) {
+                                handle.scroll_into_view();
+                            }
                         })
                 }))
         )
 }
-```
 
 ---
 
@@ -374,12 +410,13 @@ fn bad_example(ctx: &WindowedContext) -> impl ElementBuilder {
 
 // Good: Query in event handler or on_ready
 fn good_example(ctx: &WindowedContext) -> impl ElementBuilder {
-    let ctx_click = ctx.clone();
-
     div()
-        .on_click(move |_| {
-            let bounds = ctx_click.query("my-element").bounds();
-            // Use bounds...
+        .on_click(|_| {
+            // query() is designed for use in event handlers
+            if let Some(handle) = query("my-element") {
+                let bounds = handle.bounds();
+                // Use bounds...
+            }
         })
 }
 ```
