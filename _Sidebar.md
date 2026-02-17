@@ -29,6 +29,7 @@
 - [Spring Physics](Spring-Physics)
 - [Keyframe Timelines](Keyframe-Timelines)
 - [Motion Containers](Motion-Containers)
+- [Layout Animations (FLIP)](Layout-Animations-FLIP)
 
 **Components**
 
