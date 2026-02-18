@@ -66,6 +66,7 @@ A GPU-accelerated, reactive UI framework for Rust.
 - [Element Query API](Element-Query-API)
 - [Overlay System](Overlay-System)
 - [Custom State Machines](Custom-State-Machines)
+- [Pointer Query](Pointer-Query)
 - [Performance Tips](Performance-Tips)
 - [Flow Shaders](Flow-Shaders)
 
