@@ -57,6 +57,7 @@
 - [Virtualized List](Virtualized-List)
 - [Canvas Drawing](Canvas-Drawing)
 - [Images & SVG](Images-SVG)
+- [Audio & Video](Audio-Video)
 - [Markdown Rendering](Markdown-Rendering)
 
 **Advanced**
@@ -70,6 +71,7 @@
 - [Pointer Query](Pointer-Query)
 - [Performance Tips](Performance-Tips)
 - [Flow Shaders](Flow-Shaders)
+- [3D Rendering](3D-Rendering)
 
 **Architecture**
 
