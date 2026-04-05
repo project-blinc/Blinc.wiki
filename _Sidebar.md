@@ -52,13 +52,17 @@
 
 - [Buttons & Inputs](Buttons-Inputs)
 - [Text & Rich Text](Text-Rich-Text)
+- [Code Editor](Code-Editor)
 - [Scroll Containers](Scroll-Containers)
+- [Virtualized List](Virtualized-List)
 - [Canvas Drawing](Canvas-Drawing)
 - [Images & SVG](Images-SVG)
 - [Markdown Rendering](Markdown-Rendering)
 
 **Advanced**
 
+- [Multi-Window](Multi-Window)
+- [System Integration](System-Integration)
 - [Element Query API](Element-Query-API)
 - [Overlay System](Overlay-System)
 - [Custom State Machines](Custom-State-Machines)
