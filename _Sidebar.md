@@ -61,6 +61,7 @@
 
 **Advanced**
 
+- [Routing & Navigation](Routing-Navigation)
 - [Multi-Window](Multi-Window)
 - [System Integration](System-Integration)
 - [Element Query API](Element-Query-API)
