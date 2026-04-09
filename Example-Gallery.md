@@ -1,0 +1,59 @@
+# Example Gallery
+
+Every example in [`crates/blinc_app/examples/`](https://github.com/project-blinc/Blinc/tree/main/crates/blinc_app/examples)
+that follows the cross-target convention is auto-built for the web
+target by `tools/build-web-examples` and embedded below. The same
+`build_ui` function that runs on desktop, iOS, and Android runs
+here — no per-target forks. See the
+[Contributing → Examples](Writing-Examples) page for the
+convention that makes this work.
+
+Click any card to open the example in a focused view with a
+lazy-loaded iframe. Each demo spawns its own WebGPU context, so
+loading more than ~8 at once will start hitting Chrome's
+per-tab GPU context limit — the per-example pages keep that
+manageable.
+
+## Examples
+
+- [**Canvas Element**](Canvas-Element) — This example demonstrates the canvas element for custom GPU drawing
+- [**Canvas Kit Interactive**](Canvas-Kit-Interactive) — Demonstrates `blinc_canvas_kit` features:
+- [**Carousel Demo - Selector API Showcase**](Carousel-Demo---Selector-API-Showcase) — Demonstrates the new selector API features:
+- [**blinc_cn Components**](blinc-cn-Components) — Showcases all available blinc_cn components in a scrollable grid layout.
+- [**Code Element**](Code-Element) — Demonstrates both read-only code display and editable code editor.
+- [**Minimal Code Element Test**](Minimal-Code-Element-Test) — Auto-built from the cross-target source.
+- [**Complex SVG**](Complex-SVG) — Displays an SVG at various sizes to test rasterization quality,
+- [**CSS Debug**](CSS-Debug) — Tests three known CSS issues:
+- [**CSS Visual Features**](CSS-Visual-Features) — Showcases newly added CSS visual features:
+- [**Layer Effects**](Layer-Effects) — Showcases GPU-accelerated layer effects including:
+- [**Emoji and HTML Entities**](Emoji-and-HTML-Entities) — This example demonstrates:
+- [**@flow Shader**](flow-Shader) — Demonstrates the @flow DAG-based shader system.
+- [**Fluid Surface**](Fluid-Surface) — Combines `@flow` GPU shaders with `pointer-query` CSS-driven interaction.
+- [**Image CSS Styling**](Image-CSS-Styling) — Demonstrates CSS properties that work on images via stylesheets:
+- [**Image Layer Test**](Image-Layer-Test) — Tests the rendering order of images vs primitives (paths, backgrounds).
+- [**Keyframe Animation Canvas**](Keyframe-Animation-Canvas) — Demonstrates keyframe animations with the canvas element for:
+- [**Markdown Editor**](Markdown-Editor) — A split-view markdown editor with:
+- [**Motion Demo**](Motion-Demo) — Auto-built from the cross-target source.
+- [**Music Player Glass Card**](Music-Player-Glass-Card) — Recreates an iOS-style "Now Playing" music player card with liquid glass
+- [**Notch Menu Bar**](Notch-Menu-Bar) — Demonstrates a macOS-style menu bar with a notched dropdown that slides
+- [**Overflow Fade**](Overflow-Fade) — Demonstrates the `overflow-fade` CSS property which applies smooth alpha
+- [**Overlay System**](Overlay-System) — This example demonstrates the overlay infrastructure for modals, dialogs,
+- [**Pointer Query**](Pointer-Query) — Demonstrates the CSS-driven continuous pointer query system.
+- [**Rich Text Element**](Rich-Text-Element) — This example demonstrates the rich_text element for inline text formatting
+- [**Rich Text Editor**](Rich-Text-Editor) — Full editable rich text editor with cursor, selection, and inline
+- [**Scroll Container**](Scroll-Container) — This example demonstrates the scroll widget with webkit-style
+- [**Semantic @flow**](Semantic-flow) — Demonstrates the semantic step/chain/use system for @flow shaders.
+- [**Sortable**](Sortable) — Demonstrates drag-based interactions using FSM-driven stateful containers:
+- [**Stateful API**](Stateful-API) — This example demonstrates the new stateful::<S>() API with:
+- [**Unified Styling API**](Unified-Styling-API) — Demonstrates all styling approaches in Blinc:
+- [**SVG Animation**](SVG-Animation) — Demonstrates SVG animation capabilities:
+- [**Table Builder**](Table-Builder) — This example demonstrates the TableBuilder API for declarative table creation.
+- [**Tabler Icons**](Tabler-Icons) — Showcases outline and filled icons from the blinc_tabler_icons crate.
+- [**Minimal text positioning test**](Minimal-text-positioning-test) — Tests that text is correctly centered within parent containers.
+- [**Text Input Widgets**](Text-Input-Widgets) — Demonstrates ready-to-use text input and text area elements using the layout API.
+- [**Text Wrapping Test**](Text-Wrapping-Test) — Verifies that:
+- [**Theme System**](Theme-System) — This example demonstrates the Blinc theming system capabilities:
+- [**Timeline Animation**](Timeline-Animation) — This example demonstrates timeline-based animations using the stateful API:
+- [**Typography**](Typography) — This example demonstrates typography helpers:
+- [**Wet Glass**](Wet-Glass) — Procedural wet-window effect with real light refraction through water drops.
+- [**Windowed Application**](Windowed-Application) — This example demonstrates how to create a windowed Blinc application
