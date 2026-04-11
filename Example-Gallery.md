@@ -19,9 +19,9 @@ manageable.
 - [**Canvas Element**](Canvas-Element) — This example demonstrates the canvas element for custom GPU drawing
 - [**Canvas Kit Interactive**](Canvas-Kit-Interactive) — Demonstrates `blinc_canvas_kit` features:
 - [**Carousel Demo - Selector API Showcase**](Carousel-Demo---Selector-API-Showcase) — Demonstrates the new selector API features:
+- [**Chrome-Style Tabs**](Chrome-Style-Tabs) — Demonstrates the notch element in "reverse" mode: instead of a dropdown
 - [**blinc_cn Components**](blinc-cn-Components) — Showcases all available blinc_cn components in a scrollable grid layout.
 - [**Code Element**](Code-Element) — Demonstrates both read-only code display and editable code editor.
-- [**Minimal Code Element Test**](Minimal-Code-Element-Test) — Auto-built from the cross-target source.
 - [**Complex SVG**](Complex-SVG) — Displays an SVG at various sizes to test rasterization quality,
 - [**CSS Debug**](CSS-Debug) — Tests three known CSS issues:
 - [**CSS Visual Features**](CSS-Visual-Features) — Showcases newly added CSS visual features:
@@ -51,7 +51,6 @@ manageable.
 - [**Tabler Icons**](Tabler-Icons) — Showcases outline and filled icons from the blinc_tabler_icons crate.
 - [**Minimal text positioning test**](Minimal-text-positioning-test) — Tests that text is correctly centered within parent containers.
 - [**Text Input Widgets**](Text-Input-Widgets) — Demonstrates ready-to-use text input and text area elements using the layout API.
-- [**Text Wrapping Test**](Text-Wrapping-Test) — Verifies that:
 - [**Theme System**](Theme-System) — This example demonstrates the Blinc theming system capabilities:
 - [**Timeline Animation**](Timeline-Animation) — This example demonstrates timeline-based animations using the stateful API:
 - [**Typography**](Typography) — This example demonstrates typography helpers:
