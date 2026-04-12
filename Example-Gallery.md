@@ -33,6 +33,7 @@ manageable.
 - [**Image Layer Test**](Image-Layer-Test) — Tests the rendering order of images vs primitives (paths, backgrounds).
 - [**Keyframe Animation Canvas**](Keyframe-Animation-Canvas) — Demonstrates keyframe animations with the canvas element for:
 - [**Markdown Editor**](Markdown-Editor) — A split-view markdown editor with:
+- [**3D Mesh Demo — renders the Khronos glTF `DamagedHelmet` sample model**](3D-Mesh-Demo-renders-the-Khronos-glTF-DamagedHelmet-sample-model) — Demonstrates:
 - [**Motion Demo**](Motion-Demo) — Auto-built from the cross-target source.
 - [**Music Player Glass Card**](Music-Player-Glass-Card) — Recreates an iOS-style "Now Playing" music player card with liquid glass
 - [**Notch Menu Bar**](Notch-Menu-Bar) — Demonstrates a macOS-style menu bar with a notched dropdown that slides

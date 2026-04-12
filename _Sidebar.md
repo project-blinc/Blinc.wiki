@@ -35,6 +35,7 @@
 - [Image Layer Test](Image-Layer-Test)
 - [Keyframe Animation Canvas](Keyframe-Animation-Canvas)
 - [Markdown Editor](Markdown-Editor)
+- [3D Mesh Demo — renders the Khronos glTF `DamagedHelmet` sample model](3D-Mesh-Demo-renders-the-Khronos-glTF-DamagedHelmet-sample-model)
 - [Motion Demo](Motion-Demo)
 - [Music Player Glass Card](Music-Player-Glass-Card)
 - [Notch Menu Bar](Notch-Menu-Bar)
