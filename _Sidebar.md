@@ -57,6 +57,7 @@
 - [Theme System](Theme-System)
 - [Timeline Animation](Timeline-Animation)
 - [Typography](Typography)
+- [Video Player](Video-Player)
 - [Wet Glass](Wet-Glass)
 - [Windowed Application](Windowed-Application)
 
