@@ -29,6 +29,7 @@ manageable.
 - [**Emoji and HTML Entities**](Emoji-and-HTML-Entities) — This example demonstrates:
 - [**@flow Shader**](flow-Shader) — Demonstrates the @flow DAG-based shader system.
 - [**Fluid Surface**](Fluid-Surface) — Combines `@flow` GPU shaders with `pointer-query` CSS-driven interaction.
+- [**Smoke test for the downstream-packages canvas stack.**](Smoke-test-for-the-downstream-packages-canvas-stack) — Exercises, end-to-end:
 - [**Image CSS Styling**](Image-CSS-Styling) — Demonstrates CSS properties that work on images via stylesheets:
 - [**Image Layer Test**](Image-Layer-Test) — Tests the rendering order of images vs primitives (paths, backgrounds).
 - [**Keyframe Animation Canvas**](Keyframe-Animation-Canvas) — Demonstrates keyframe animations with the canvas element for:
@@ -55,6 +56,6 @@ manageable.
 - [**Theme System**](Theme-System) — This example demonstrates the Blinc theming system capabilities:
 - [**Timeline Animation**](Timeline-Animation) — This example demonstrates timeline-based animations using the stateful API:
 - [**Typography**](Typography) — This example demonstrates typography helpers:
-- [**Video Player**](Video-Player) — Auto-built from the cross-target source.
+- [**Video Player**](Video-Player) — Demonstrates the video_player widget with `blinc_media::VideoPlayer` instance and controls.
 - [**Wet Glass**](Wet-Glass) — Procedural wet-window effect with real light refraction through water drops.
 - [**Windowed Application**](Windowed-Application) — This example demonstrates how to create a windowed Blinc application

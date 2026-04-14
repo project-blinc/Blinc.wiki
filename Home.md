@@ -35,6 +35,7 @@ A GPU-accelerated, reactive UI framework for Rust.
 - [Emoji and HTML Entities](Emoji-and-HTML-Entities)
 - [@flow Shader](flow-Shader)
 - [Fluid Surface](Fluid-Surface)
+- [Smoke test for the downstream-packages canvas stack.](Smoke-test-for-the-downstream-packages-canvas-stack)
 - [Image CSS Styling](Image-CSS-Styling)
 - [Image Layer Test](Image-Layer-Test)
 - [Keyframe Animation Canvas](Keyframe-Animation-Canvas)
