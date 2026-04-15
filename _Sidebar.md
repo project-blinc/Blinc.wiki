@@ -31,7 +31,7 @@
 - [Emoji and HTML Entities](Emoji-and-HTML-Entities)
 - [@flow Shader](flow-Shader)
 - [Fluid Surface](Fluid-Surface)
-- [Smoke test for the downstream-packages canvas stack.](Smoke-test-for-the-downstream-packages-canvas-stack)
+- [Skeleton animation with glTF + `blinc_canvas_kit`.](Skeleton-animation-with-glTF-blinc-canvas-kit)
 - [Image CSS Styling](Image-CSS-Styling)
 - [Image Layer Test](Image-Layer-Test)
 - [Keyframe Animation Canvas](Keyframe-Animation-Canvas)
