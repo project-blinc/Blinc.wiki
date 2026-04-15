@@ -29,7 +29,7 @@ manageable.
 - [**Emoji and HTML Entities**](Emoji-and-HTML-Entities) — This example demonstrates:
 - [**@flow Shader**](flow-Shader) — Demonstrates the @flow DAG-based shader system.
 - [**Fluid Surface**](Fluid-Surface) — Combines `@flow` GPU shaders with `pointer-query` CSS-driven interaction.
-- [**Skeleton animation with glTF + `blinc_canvas_kit`.**](Skeleton-animation-with-glTF-blinc-canvas-kit) — Loads a rigged glTF scene (Sketchfab's buster_drone — 39 meshes,
+- [**Skeleton animation with glTF + `blinc_canvas_kit`.**](Skeleton-animation-with-glTF-blinc-canvas-kit) — Loads Sketchfab's buster_drone (39 meshes, 92 nodes, one 25-second
 - [**Image CSS Styling**](Image-CSS-Styling) — Demonstrates CSS properties that work on images via stylesheets:
 - [**Image Layer Test**](Image-Layer-Test) — Tests the rendering order of images vs primitives (paths, backgrounds).
 - [**Keyframe Animation Canvas**](Keyframe-Animation-Canvas) — Demonstrates keyframe animations with the canvas element for:
