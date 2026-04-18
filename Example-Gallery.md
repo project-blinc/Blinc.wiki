@@ -47,12 +47,14 @@ manageable.
 - [**Semantic @flow**](Semantic-flow) — Demonstrates the semantic step/chain/use system for @flow shaders.
 - [**Sortable**](Sortable) — Demonstrates drag-based interactions using FSM-driven stateful containers:
 - [**Stateful API**](Stateful-API) — This example demonstrates the new stateful::<S>() API with:
+- [**End-to-end 3D demo wiring Blinc's SceneKit3D renderer up to**](End-to-end-3D-demo-wiring-Blincs-SceneKit3D-renderer-up-to) — dispatch front-end used by any Blinc app that wants to drop
 - [**Unified Styling API**](Unified-Styling-API) — Demonstrates all styling approaches in Blinc:
 - [**SVG Animation**](SVG-Animation) — Demonstrates SVG animation capabilities:
 - [**Table Builder**](Table-Builder) — This example demonstrates the TableBuilder API for declarative table creation.
 - [**Tabler Icons**](Tabler-Icons) — Showcases outline and filled icons from the blinc_tabler_icons crate.
 - [**Minimal text positioning test**](Minimal-text-positioning-test) — Tests that text is correctly centered within parent containers.
 - [**Text Input Widgets**](Text-Input-Widgets) — Demonstrates ready-to-use text input and text area elements using the layout API.
+- [**KHR_texture_transform**](KHR-texture-transform) — Loads Poly Haven's `marble_cliff_02` asset (CC0) — a displaced
 - [**Theme System**](Theme-System) — This example demonstrates the Blinc theming system capabilities:
 - [**Timeline Animation**](Timeline-Animation) — This example demonstrates timeline-based animations using the stateful API:
 - [**Typography**](Typography) — This example demonstrates typography helpers:
