@@ -116,6 +116,14 @@
 - [Audio & Video](Audio-Video)
 - [Markdown Rendering](Markdown-Rendering)
 
+**Canvas Kit**
+
+- [Overview](Overview)
+- [Sketches](Sketches)
+- [Players](Players)
+- [CanvasKit: Interactive Canvases](CanvasKit-Interactive-Canvases)
+- [SceneKit3D](SceneKit3D)
+
 **Advanced**
 
 - [Routing & Navigation](Routing-Navigation)
