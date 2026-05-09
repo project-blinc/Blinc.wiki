@@ -136,6 +136,7 @@
 - [Performance Tips](Performance-Tips)
 - [Flow Shaders](Flow-Shaders)
 - [3D Rendering](3D-Rendering)
+- [Hot-reload (experimental)](Hot-reload-experimental)
 
 **Architecture**
 
