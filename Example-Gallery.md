@@ -37,13 +37,13 @@ manageable.
 - [**3D Mesh Demo — renders the Khronos glTF `DamagedHelmet` sample model**](3D-Mesh-Demo-renders-the-Khronos-glTF-DamagedHelmet-sample-model) — Demonstrates:
 - [**Motion Demo**](Motion-Demo) — Auto-built from the cross-target source.
 - [**Music Player Glass Card**](Music-Player-Glass-Card) — Recreates an iOS-style "Now Playing" music player card with liquid glass
-- [**Notch Menu Bar**](Notch-Menu-Bar) — Demonstrates a macOS-style menu bar with a notched dropdown that slides
+- [**Notch Menu Bar**](Notch-Menu-Bar) — Demonstrates a macOS-style menu bar with a notched dropdown that
 - [**Overflow Fade**](Overflow-Fade) — Demonstrates the `overflow-fade` CSS property which applies smooth alpha
 - [**Overlay System**](Overlay-System) — This example demonstrates the overlay infrastructure for modals, dialogs,
 - [**Pointer Query**](Pointer-Query) — Demonstrates the CSS-driven continuous pointer query system.
 - [**Rich Text Element**](Rich-Text-Element) — This example demonstrates the rich_text element for inline text formatting
 - [**Rich Text Editor**](Rich-Text-Editor) — Full editable rich text editor with cursor, selection, and inline
-- [**Scroll Container**](Scroll-Container) — This example demonstrates the scroll widget with webkit-style
+- [**Scroll Container**](Scroll-Container) — This example demonstrates the scroll widget with opt-in webkit-style
 - [**Semantic @flow**](Semantic-flow) — Demonstrates the semantic step/chain/use system for @flow shaders.
 - [**Sortable**](Sortable) — Demonstrates drag-based interactions using FSM-driven stateful containers:
 - [**Stateful API**](Stateful-API) — This example demonstrates the new stateful::<S>() API with:
@@ -57,6 +57,7 @@ manageable.
 - [**KHR_texture_transform**](KHR-texture-transform) — Loads Poly Haven's `marble_cliff_02` asset (CC0) — a displaced
 - [**Theme System**](Theme-System) — This example demonstrates the Blinc theming system capabilities:
 - [**Timeline Animation**](Timeline-Animation) — This example demonstrates timeline-based animations using the stateful API:
+- [**Transparent window — regression test for GH #34.**](Transparent-window-regression-test-for-GH-34) — no-web
 - [**Typography**](Typography) — This example demonstrates typography helpers:
 - [**Video Player**](Video-Player) — Demonstrates the video_player widget with `blinc_media::VideoPlayer` instance and controls.
 - [**Wet Glass**](Wet-Glass) — Procedural wet-window effect with real light refraction through water drops.
