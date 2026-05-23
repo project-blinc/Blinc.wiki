@@ -63,7 +63,6 @@ A GPU-accelerated, reactive UI framework for Rust.
 - [KHR_texture_transform](KHR-texture-transform)
 - [Theme System](Theme-System)
 - [Timeline Animation](Timeline-Animation)
-- [Transparent window — regression test for GH #34.](Transparent-window-regression-test-for-GH-34)
 - [Typography](Typography)
 - [Video Player](Video-Player)
 - [Wet Glass](Wet-Glass)

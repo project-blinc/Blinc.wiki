@@ -57,7 +57,6 @@ manageable.
 - [**KHR_texture_transform**](KHR-texture-transform) — Loads Poly Haven's `marble_cliff_02` asset (CC0) — a displaced
 - [**Theme System**](Theme-System) — This example demonstrates the Blinc theming system capabilities:
 - [**Timeline Animation**](Timeline-Animation) — This example demonstrates timeline-based animations using the stateful API:
-- [**Transparent window — regression test for GH #34.**](Transparent-window-regression-test-for-GH-34) — no-web
 - [**Typography**](Typography) — This example demonstrates typography helpers:
 - [**Video Player**](Video-Player) — Demonstrates the video_player widget with `blinc_media::VideoPlayer` instance and controls.
 - [**Wet Glass**](Wet-Glass) — Procedural wet-window effect with real light refraction through water drops.
