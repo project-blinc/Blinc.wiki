@@ -30,6 +30,7 @@ manageable.
 - [**@flow Shader**](flow-Shader) — Demonstrates the @flow DAG-based shader system.
 - [**Fluid Surface**](Fluid-Surface) — Combines `@flow` GPU shaders with `pointer-query` CSS-driven interaction.
 - [**Skeleton animation with glTF + `blinc_canvas_kit`.**](Skeleton-animation-with-glTF-blinc-canvas-kit) — Loads Sketchfab's buster_drone (39 meshes, 92 nodes, one 25-second
+- [**`DrawContext::run_gpu_pass` end-to-end demo.**](DrawContextrun-gpu-pass-end-to-end-demo) — Shows the same pattern a user would reach for if they wanted to
 - [**Image CSS Styling**](Image-CSS-Styling) — Demonstrates CSS properties that work on images via stylesheets:
 - [**Image Layer Test**](Image-Layer-Test) — Tests the rendering order of images vs primitives (paths, backgrounds).
 - [**Keyframe Animation Canvas**](Keyframe-Animation-Canvas) — Demonstrates keyframe animations with the canvas element for:
@@ -46,7 +47,7 @@ manageable.
 - [**Scroll Container**](Scroll-Container) — This example demonstrates the scroll widget with opt-in webkit-style
 - [**Semantic @flow**](Semantic-flow) — Demonstrates the semantic step/chain/use system for @flow shaders.
 - [**Sortable**](Sortable) — Demonstrates drag-based interactions using FSM-driven stateful containers:
-- [**Stateful API**](Stateful-API) — This example demonstrates the new stateful::<S>() API with:
+- [**Stateful API + Signal-bound modifiers demo.**](Stateful-API-Signal-bound-modifiers-demo) — Two complementary examples:
 - [**End-to-end 3D demo wiring Blinc's SceneKit3D renderer up to**](End-to-end-3D-demo-wiring-Blincs-SceneKit3D-renderer-up-to) — dispatch front-end used by any Blinc app that wants to drop
 - [**Unified Styling API**](Unified-Styling-API) — Demonstrates all styling approaches in Blinc:
 - [**SVG Animation**](SVG-Animation) — Demonstrates SVG animation capabilities:
