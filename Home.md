@@ -140,6 +140,7 @@ A GPU-accelerated, reactive UI framework for Rust.
 - [Performance Tips](Performance-Tips)
 - [Flow Shaders](Flow-Shaders)
 - [3D Rendering](3D-Rendering)
+- [Custom GPU Passes](Custom-GPU-Passes)
 - [Hot-reload (experimental)](Hot-reload-experimental)
 
 ### Architecture
