@@ -44,6 +44,7 @@ A GPU-accelerated, reactive UI framework for Rust.
 - [3D Mesh Demo — renders the Khronos glTF `DamagedHelmet` sample model](3D-Mesh-Demo-renders-the-Khronos-glTF-DamagedHelmet-sample-model)
 - [Motion Demo](Motion-Demo)
 - [Music Player Glass Card](Music-Player-Glass-Card)
+- [Node-editor demo — pre-wired graph with three node types, typed](Node-editor-demo-pre-wired-graph-with-three-node-types-typed)
 - [Notch Menu Bar](Notch-Menu-Bar)
 - [Overflow Fade](Overflow-Fade)
 - [Overlay System](Overlay-System)

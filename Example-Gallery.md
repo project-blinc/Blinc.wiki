@@ -38,6 +38,7 @@ manageable.
 - [**3D Mesh Demo — renders the Khronos glTF `DamagedHelmet` sample model**](3D-Mesh-Demo-renders-the-Khronos-glTF-DamagedHelmet-sample-model) — Demonstrates:
 - [**Motion Demo**](Motion-Demo) — Auto-built from the cross-target source.
 - [**Music Player Glass Card**](Music-Player-Glass-Card) — Recreates an iOS-style "Now Playing" music player card with liquid glass
+- [**Node-editor demo — pre-wired graph with three node types, typed**](Node-editor-demo-pre-wired-graph-with-three-node-types-typed) — What it shows:
 - [**Notch Menu Bar**](Notch-Menu-Bar) — Demonstrates a macOS-style menu bar with a notched dropdown that
 - [**Overflow Fade**](Overflow-Fade) — Demonstrates the `overflow-fade` CSS property which applies smooth alpha
 - [**Overlay System**](Overlay-System) — This example demonstrates the overlay infrastructure for modals, dialogs,
