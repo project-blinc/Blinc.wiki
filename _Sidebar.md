@@ -81,6 +81,7 @@
 - [Theming](Theming)
 - [Event Handling](Event-Handling)
 - [State Management](State-Management)
+- [Element Refs](Element-Refs)
 
 **Animation**
 

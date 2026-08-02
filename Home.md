@@ -85,6 +85,7 @@ A GPU-accelerated, reactive UI framework for Rust.
 - [Theming](Theming)
 - [Event Handling](Event-Handling)
 - [State Management](State-Management)
+- [Element Refs](Element-Refs)
 
 ### Animation
 
