@@ -197,13 +197,19 @@ Combine any of the above:
 
 ### Background
 
-Supports solid colors, gradients, and image URLs:
+Supports solid colors, gradients, and image URLs. A colour is a hex value in 3, 4, 6 or 8 digits,
+`rgb()` or `rgba()`, `hsl()` or `hsla()` (the comma form, or the space form with `/ alpha`), one of
+CSS's named colours, or `color-mix(in srgb, …)`. `rgb()` components are 0 to 255, so `rgb(1, 1, 1)`
+is nearly black, not white; percentages are read as percentages.
 
 ```css
 /* Solid colors */
 #el { background: #3b82f6; }
 #el { background: rgb(59, 130, 246); }
 #el { background: rgba(255, 255, 255, 0.15); }
+#el { background: rgb(59 130 246 / 15%); }
+#el { background: hsl(217 91% 60%); }
+#el { background: rebeccapurple; }
 
 /* Linear gradient */
 #el { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
@@ -226,7 +232,7 @@ Supports solid colors, gradients, and image URLs:
 ```css
 #card { border-radius: 12px; }
 #avatar { border-radius: 50px; }          /* Circle */
-#card { border-radius: theme(radius-lg); } /* Theme token */
+#card { border-radius: var(--radius-lg); } /* Theme token */
 ```
 
 ### Corner Shape
@@ -534,12 +540,21 @@ transition: transform 0.3s ease, opacity 0.3s ease, box-shadow 0.25s ease;
 /* All properties */
 transition: all 0.3s ease;
 
-/* Individual properties */
-transition-property: transform;
-transition-duration: 300ms;
+/* Individual properties; each takes a comma list and they can come in any order */
+transition-property: transform, opacity;
+transition-duration: 300ms, 150ms;
 transition-timing-function: ease-in-out;
 transition-delay: 100ms;
 ```
+
+Behaves as it does on the web:
+
+- With no property named, `transition: 200ms` means `all`.
+- Each property runs over its own duration, delay and timing function.
+- The last entry that names a property governs it, so `all 100ms, opacity 400ms` gives `opacity` 400ms.
+- A shorthand or per-side name covers what it animates: `background-color`, `border-top-color`, `padding-left`, `translate`, `inset`, `outline`.
+- A transition that is running keeps going when a different property changes.
+- A layout property bound to a signal (`.w(..)`, `.h(..)`, `.flex_grow_value(..)`) eases to each new value by the element's `transition`, as a change of rule does. Without one it lands at once.
 
 ### Animatable Properties
 
@@ -1056,26 +1071,33 @@ if let Some(value) = stylesheet.get_variable("brand-color") {
 
 ## Theme Integration
 
-The `theme()` function references design tokens that adapt to the current app theme:
+The theme's design tokens are `:root` variables, so a rule reads them with `var()` and they follow
+the current app theme and colour scheme:
 
 ```css
 #card {
-    background: theme(surface);
-    border-radius: theme(radius-lg);
-    box-shadow: theme(shadow-md);
-    color: theme(text-primary);
-    border-color: theme(border);
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    color: var(--text-primary);
+    border-color: var(--border);
 }
 
 #button {
-    background: theme(primary);
+    background: var(--primary);
 }
 #button:hover {
-    background: theme(primary-hover);
+    background: var(--primary-hover);
 }
 ```
 
+The variables are published by the app's theme (`ThemeState::to_css_variable_map()`) and by the
+user-agent stylesheet, and a `--shadow-*` variable is the real `box-shadow` list, so it can be
+used anywhere a shadow can. The `theme()` function that earlier versions had is gone.
+
 ### Available Theme Tokens
+
+Each is the variable of that name, `--primary`, `--radius-lg`, `--shadow-md`.
 
 **Colors:**
 
@@ -1093,7 +1115,7 @@ The `theme()` function references design tokens that adapt to the current app th
 
 **Radii:** `radius-none`, `radius-sm`, `radius-default`, `radius-md`, `radius-lg`, `radius-xl`, `radius-2xl`, `radius-3xl`, `radius-full`
 
-**Shadows:** `shadow-none`, `shadow-sm`, `shadow-default`, `shadow-md`, `shadow-lg`, `shadow-xl`
+**Shadows:** `shadow-none`, `shadow-sm`, `shadow-default`, `shadow-md`, `shadow-lg`, `shadow-xl`, `shadow-2xl`, `shadow-inner`
 
 ---
 
@@ -1373,6 +1395,20 @@ The argument is a string literal because CSS is not Rust token syntax: a hex col
 Applying a single `ElementStyle` with `Div::style(&style)` makes it the element's local stylesheet. It is recorded as the element's default tier: an application stylesheet rule overrides it, and a later fluent call such as `.bg()` takes the property over. `Div::set_style` is the element's own write.
 
 > `css!` used to return a single `ElementStyle`. That form is now `css_style!`; the syntax inside the braces is unchanged.
+
+### Component layers: `@layer`
+
+Rules inside `@layer components { ... }` are a component's own defaults. They sit below every unlayered rule, whatever the specificity or the order the sheets were added in, so an application stylesheet themes a component without matching its selectors. blinc_cn's `CN_STYLES` is such a layer.
+
+```css
+@layer components {
+    .card       { background: var(--surface); border-radius: 8px; }
+    .card:hover { background: var(--surface-hover); }
+}
+.card { border-radius: 0; }   /* wins */
+```
+
+Only the block form is supported, and it is a single level: `@layer a, b;` ordering statements are skipped. Id rules inside a layer are not layered.
 
 ### Quick Example
 

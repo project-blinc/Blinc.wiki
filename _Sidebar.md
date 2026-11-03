@@ -8,6 +8,10 @@
 - [Your First App](Your-First-App)
 - [Project Structure](Project-Structure)
 
+**Migrating**
+
+- [From 0.5 to 0.6](From-05-to-06)
+
 **Mobile Development**
 
 - [Overview](Overview)

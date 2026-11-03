@@ -17,24 +17,27 @@ avatar()
 ### Avatar Sizes
 
 ```rust
-avatar().size(AvatarSize::Sm)    // 32px
-avatar().size(AvatarSize::Md)    // 40px (default)
-avatar().size(AvatarSize::Lg)    // 48px
-avatar().size(AvatarSize::Xl)    // 64px
+avatar().size(AvatarSize::ExtraSmall) // 24px
+avatar().size(AvatarSize::Small)      // 32px
+avatar().size(AvatarSize::Medium)     // 40px (default)
+avatar().size(AvatarSize::Large)      // 48px
+avatar().size(AvatarSize::ExtraLarge) // 64px
 ```
 
-### Avatar Fallback
+### Avatar Fallback and Status
 
 ```rust
-// Initials fallback
-avatar()
-    .src("user.jpg")  // If fails to load...
-    .fallback("JD")   // Show initials
+// Initials when there is no image
+avatar().fallback("JD")
 
-// Icon fallback
-avatar()
-    .fallback_icon(icons::USER)
+// A status dot: online, offline, away or busy
+avatar().fallback("JD").online()
 ```
+
+The avatar is `.cn-avatar`: its fill and the initials' colour are that rule
+(`--cn-avatar-bg`, `--cn-avatar-fg`), and with nothing to show it draws a
+`.cn-avatar-placeholder`. The dot is `.cn-avatar-status` with `data-status`.
+`.fallback_bg(..)` and `.fallback_color(..)` override the rules for one avatar.
 
 ### Avatar Group
 
@@ -49,6 +52,9 @@ avatar_group()
 // Displays: [avatar1] [avatar2] [avatar3] [+2]
 ```
 
+Avatars in a `.cn-avatar-group` are ringed so they read apart where they
+overlap; the ring's colour, and the `.cn-avatar-group__more` chip, are rules.
+
 ## Separator
 
 Visual divider:
@@ -58,8 +64,11 @@ Visual divider:
 separator()
 
 // Vertical
-separator().orientation(Orientation::Vertical)
+separator().vertical()
 ```
+
+It carries `data-orientation`; its colour is `.cn-separator`, recoloured by
+`--cn-separator-color`.
 
 ### With Label
 
@@ -186,34 +195,35 @@ accordion()
 
 ## Resizable
 
-Resizable panels:
+Panels with handles between them that drag to resize. Sizes are pixels; a
+`flex_grow()` panel takes the rest:
 
 ```rust
-resizable()
-    .direction(ResizeDirection::Horizontal)
-    .child(resizable_panel()
-        .default_size(30.0)  // 30%
-        .min_size(20.0)
-        .child(text("Left Panel")))
-    .child(resizable_handle())
-    .child(resizable_panel()
-        .default_size(70.0)  // 70%
-        .child(text("Right Panel")))
+cn::resizable_group()
+    .horizontal()
+    .panel(
+        cn::resizable_panel()
+            .default_size(200.0)
+            .min_size(100.0)
+            .max_size(400.0)
+            .child(text("Left Panel")),
+    )
+    .panel(cn::resizable_panel().flex_grow().child(text("Right Panel")))
+    .on_resize(|sizes| println!("{sizes:?}"))
 ```
 
 ### Vertical Resizable
 
 ```rust
-resizable()
-    .direction(ResizeDirection::Vertical)
-    .child(resizable_panel()
-        .default_size(50.0)
-        .child(text("Top Panel")))
-    .child(resizable_handle())
-    .child(resizable_panel()
-        .default_size(50.0)
-        .child(text("Bottom Panel")))
+cn::resizable_group()
+    .vertical()
+    .panel(cn::resizable_panel().default_size(150.0).child(text("Top Panel")))
+    .panel(cn::resizable_panel().flex_grow().child(text("Bottom Panel")))
 ```
+
+Each handle is a `.cn-resizable-handle` around a `.cn-resizable-line`; the line
+turns `--primary` on hover and while its handle carries
+`data-state="dragging"`.
 
 ## Examples
 

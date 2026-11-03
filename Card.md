@@ -35,9 +35,13 @@ Contains the title and description.
 
 ```rust
 card_header()
-    .child(card_title("Title"))
-    .child(card_description("Description"))
+    .title("Title")
+    .description("Description")
 ```
+
+The title is `.cn-card-title` and the description `.cn-card-description`;
+their colours are those rules. Either takes a string or a signal; a signal
+replaces the text in place when it changes.
 
 ### card_title()
 

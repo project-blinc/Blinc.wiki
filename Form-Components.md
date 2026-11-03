@@ -4,48 +4,68 @@ Components for building forms: inputs, checkboxes, selects, and more.
 
 ## Input
 
-Text input field:
+Text input field, bound to a `SharedTextInputData`:
 
 ```rust
 use blinc_cn::prelude::*;
+use blinc_layout::widgets::text_input::text_input_data;
 
-input()
+let name = text_input_data();
+
+cn::input(&name)
+    .label("Name")
     .placeholder("Enter your name...")
-    .value(name)
-    .on_change(|value| set_name(value))
+    .on_change(|value| println!("name: {value}"))
 ```
 
 ### Input Types
 
 ```rust
-// Text (default)
-input().placeholder("Name")
+use blinc_layout::widgets::text_input::InputType;
 
-// Email
-input().input_type("email").placeholder("Email")
-
-// Password
-input().input_type("password").placeholder("Password")
-
-// Number
-input().input_type("number").placeholder("Age")
-
-// Search
-input().input_type("search").placeholder("Search...")
+cn::input(&email).input_type(InputType::Email).placeholder("Email")
+cn::input(&password).password().placeholder("Password")
+cn::input(&age).input_type(InputType::Number).placeholder("Age")
+cn::input(&query).input_type(InputType::Search).placeholder("Search...")
 ```
 
 ### Input States
 
 ```rust
 // Disabled
-input().disabled(true)
+cn::input(&name).disabled(true)
 
-// Read-only
-input().readonly(true)
+// With an error message; the border turns red, also while hovered or focused
+cn::input(&name).error("Name is required")
 
-// With error
-input().error(true)
+// Text that follows signals: an empty error clears it
+let placeholder = signal("you@example.com".to_string());
+let error = signal(String::new());
+cn::input(&email)
+    .placeholder(placeholder)
+    .description("We never share it")
+    .error(error)
 ```
+
+The placeholder, description and error each take a string or a signal and
+change in place. While the error is non-empty it shows in place of the
+description.
+
+### Styling
+
+The field is one element with the class `cn-input`. Its border and fill while
+hovered, focused, invalid or disabled are rules, eased by a CSS `transition`:
+`:hover`, `:focus`, `[data-invalid]` (set while the error is non-empty, and
+while a value fails validation) and `:disabled`.
+Restyle it with rules of your own:
+
+```css
+.my-field:focus { border-color: #16a34a; outline-color: #16a34a; }
+```
+
+`idle_border_color(..)` and `idle_bg_color(..)` set the idle values as inline
+style, which the component rules do not replace. The `hover_*`, `focused_*`,
+`error_*` and grouped colour setters are removed; use rules.
 
 ## OTP Input
 
@@ -54,9 +74,9 @@ Segmented one-time-code input:
 ```rust
 use blinc_cn::prelude::*;
 
-let code = ctx.use_state_keyed("verification_code", || String::new());
+let code = ctx.use_signal(String::new());
 
-cn::input_otp(&code, 6)
+cn::input_otp(code, 6)
     .numeric_only(true)
     .on_complete(|code| println!("complete code: {code}"))
 ```
@@ -64,248 +84,547 @@ cn::input_otp(&code, 6)
 ### OTP Options
 
 ```rust
-cn::input_otp(&code, 6)
+cn::input_otp(code, 6)
     .numeric_only(true)
     .masked(false)
     .group_every(3)
-    .error(has_error)
+    .error(has_error)        // a bool, Signal or Computed
 ```
 
 ## Textarea
 
-Multi-line text input:
+Multi-line text input, bound to a `SharedTextAreaState`:
 
 ```rust
-textarea()
+use blinc_layout::widgets::text_area::text_area_state;
+
+let description = text_area_state();
+
+cn::textarea(&description)
+    .label("Description")
     .placeholder("Enter description...")
     .rows(4)
-    .value(description)
-    .on_change(|value| set_description(value))
+    .on_change(|value| println!("description: {value}"))
 ```
+
+`.error("msg")` shows the message and turns the border red; `.disabled(true)`
+dims the field. The message under a field is `.cn-field-error`, or
+`.cn-field-description` for `.description(..)`, coloured by those rules. It is styled like [Input](#input): one element with the class
+`cn-textarea`, whose border and fill per state are `:hover`, `:focus`,
+`[data-invalid]` and `:disabled` rules, eased by a `transition`. Its
+placeholder, description and error follow signals as an input's do.
+
+## Number Input
+
+A number between a − and a +, bound to a `Signal<f64>`:
+
+```rust
+let qty = ctx.use_signal(1.0);
+
+cn::number_input(qty)
+    .min(0.0)
+    .max(99.0)
+    .step(1.0)
+    .precision(0)
+    .size(InputSize::Medium)
+    .on_change(|value| println!("qty: {value}"))
+```
+
+`.size(..)` picks a scale of its own, a step smaller than a text input's, so
+the control sits in a row beside others. The group carries the size as
+`data-size` for rules to key on:
+
+| Size | `data-size` | Row | Steps | Field (at least) | Text |
+|------|-------------|-----|-------|------------------|------|
+| `InputSize::Small` | `sm` | 24px | 24px | 40px | 12px |
+| `InputSize::Medium` (default) | `md` | 32px | 32px | 48px | 13px |
+| `InputSize::Large` | `lg` | 40px | 36px | 52px | 14px |
+
+Typing, the arrow keys, the buttons and the mouse wheel all clamp to `min` and `max`. One wheel line is one step and wheel up increases the value; trackpad movement accumulates into steps, and a disabled input ignores the wheel. The
+width follows the bounds, not the value, so typing never resizes it.
+
+The group is one bordered element (`.cn-number-input-group`) with a borderless
+field and two steps (`.cn-number-input-step--dec` and `--inc`). A step tints on
+`:hover` and `:active`, and is `disabled`, so dimmed and inert, where a step
+would change nothing. These are rules with a `transition`; restyle them with
+rules of your own.
 
 ## Checkbox
 
+A checkbox reads and writes the `Signal<bool>` it is given:
+
 ```rust
-checkbox()
-    .checked(is_checked)
-    .on_change(|checked| set_checked(checked))
-    .child(label("Accept terms and conditions"))
+let accepted = ctx.use_signal(false);
+
+checkbox(accepted)
+    .label("Accept terms and conditions")
+    .on_change(|checked| println!("checked: {checked}"))
 ```
 
-### Indeterminate State
+```rust
+checkbox(accepted).size(CheckboxSize::Large)
+checkbox(accepted).disabled(locked)   // a bool, Signal or Computed
+```
+
+The label takes a string, Signal or Computed too.
+
+### Styling
+
+A checkbox is an element with a `checked` attribute while it is checked and
+`disabled` while it cannot be used. Its fill, border colour, hover, the
+disabled palette and the mark's fade-in are the `.cn-checkbox` rules of
+`CN_STYLES`, with a `transition`. Restyle it with rules of your own:
+
+```css
+.my-checkbox:checked { background: #16a34a; border-color: #16a34a; }
+.my-checkbox:hover:not(:disabled):not(:checked) { border-color: #16a34a; }
+```
 
 ```rust
-checkbox()
-    .checked(some_checked)
-    .indeterminate(some_checked && !all_checked)
-    .on_change(|checked| toggle_all(checked))
-    .child(label("Select all"))
+checkbox(accepted).class("my-checkbox")
 ```
 
 ## Switch
 
-Toggle switch:
-
 ```rust
-switch_()
-    .checked(is_enabled)
-    .on_change(|enabled| set_enabled(enabled))
+let dark = ctx.use_signal(false);
+
+switch(dark)
+    .label("Dark mode")
+    .on_change(|on| println!("dark: {on}"))
 ```
 
-### With Label
+```rust
+switch(dark).size(SwitchSize::Small)   // Small, Medium, Large
+switch(dark).disabled(locked)          // a bool, Signal or Computed
+```
+
+### Styling
+
+The switch is the track, with a thumb inside it. The track has a `checked`
+attribute while on; the thumb slides by a transform and shrinks slightly while
+pressed. All of it is the `.cn-switch` rules of `CN_STYLES`, per size
+(`.cn-switch--sm`, `--md`, `--lg`):
+
+```css
+.my-switch:checked { background: #16a34a; }
+.my-switch:checked:hover:not(:disabled) { background: #15803d; }
+```
 
 ```rust
-div()
-    .flex_row()
-    .items_center()
-    .gap(8.0)
-    .child(switch_().checked(dark_mode).on_change(|v| set_dark_mode(v)))
-    .child(label("Dark mode"))
+switch(dark).class("my-switch")
 ```
 
 ## Radio Group
 
+A group reads and writes a `Signal<String>` holding the selected value:
+
 ```rust
-radio_group()
-    .value(selected)
-    .on_change(|value| set_selected(value))
-    .child(
-        div().flex_col().gap(8.0)
-            .child(radio_item("small").child(label("Small")))
-            .child(radio_item("medium").child(label("Medium")))
-            .child(radio_item("large").child(label("Large")))
-    )
+let size = ctx.use_signal("md".to_string());
+
+radio_group(size)
+    .label("Size")
+    .option("sm", "Small")
+    .option("md", "Medium")
+    .option("lg", "Large")
+    .on_change(|value| println!("size: {value}"))
 ```
+
+```rust
+radio_group(size).horizontal()
+radio_group(size).size(RadioSize::Large)
+radio_group(size).option_disabled("lg", "Large")   // one option
+radio_group(size).disabled(locked)                  // all of them; a bool, Signal or Computed
+```
+
+### Styling
+
+Each ring has a `checked` attribute while its option is selected and
+`disabled` while it cannot be chosen. The ring's border, the dot's fade-in,
+hover (which also highlights an unselected option) and the disabled fill are
+the `.cn-radio` and `.cn-radio-dot` rules of `CN_STYLES`:
+
+```css
+.my-radio:checked { border-color: #16a34a; }
+.my-radio:checked > .cn-radio-dot { background: #16a34a; }
+```
+
+## Toggle
+
+A button that stays pressed: a formatting toggle in a toolbar, or a filter.
+
+```rust
+let bold = ctx.use_signal(false);
+
+toggle(bold)
+    .label("B")
+    .on_change(|on| println!("bold: {on}"))
+```
+
+```rust
+// An icon, with or without a label
+toggle(bold).icon(to_svg(icons::BOLD, 16.0))
+
+// Outline variant: a hairline in both states
+toggle(bold).label("B").variant(ToggleVariant::Outline)
+
+// Sizes: Small (32px), Medium (36px), Large (40px)
+toggle(bold).label("B").size(ToggleSize::Small)
+
+toggle(bold).label("B").disabled(locked)   // a bool, Signal or Computed
+```
+
+### Styling
+
+A toggle is one element carrying `data-state="on"` or `"off"` (and a
+`checked` attribute while on), `data-variant`, `data-size` and `disabled`.
+Its look is the `.blinc-toggle` rules of the layout stylesheet: transparent
+when off, a faint wash of the text colour when on, a
+lighter wash on hover, and a slight shrink while pressed, all eased by a
+`transition`. Sizes and variants are attribute selectors, so your own rules
+can use them the same way:
+
+```css
+.my-toggle[data-state="on"] { background: #16a34a; color: white; }
+.my-toggle[data-size="lg"] { min-width: 48px; }
+```
+
+```rust
+toggle(bold).class("my-toggle")
+```
+
+## Toggle Group
+
+A row of toggles where one value is selected, such as text alignment. The
+group reads and writes a `Signal<String>`:
+
+```rust
+let align = ctx.use_signal("left".to_string());
+
+toggle_group(align)
+    .variant(ToggleVariant::Outline)
+    .item(toggle_item("left").label("Left"))
+    .item(toggle_item("center").label("Centre"))
+    .item(toggle_item("right").label("Right"))
+    .on_change(|value| println!("align: {value}"))
+
+// Items take an icon too, with or without a label
+toggle_item("add").icon(to_svg(icons::PLUS, 16.0)).label("Add")
+```
+
+Clicking the selected item leaves it selected; to clear the selection, set the
+signal to `""` yourself. `.size(..)`, `.disabled(..)` for the group (a bool, Signal or Computed) and
+`toggle_item(..).disabled(true)` for one item work as on a toggle.
+
+Each item is a toggle, so the rules above apply to it. The group sets
+`data-variant` and `data-size` for its items, and its rules (`.blinc-toggle-group`)
+give a 4px gap; `.gap(..)` overrides it.
 
 ## Select
 
-Dropdown selection:
+Dropdown selection, bound to a `Signal<String>` holding the selected value:
 
 ```rust
-select()
-    .value(selected)
-    .on_change(|value| set_selected(value))
-    .child(select_trigger()
-        .child(select_value().placeholder("Select option...")))
-    .child(select_content()
-        .child(select_item("opt1").child(text("Option 1")))
-        .child(select_item("opt2").child(text("Option 2")))
-        .child(select_item("opt3").child(text("Option 3"))))
+let fruit = ctx.use_signal(String::new());
+
+cn::select(fruit)
+    .label("Fruit")
+    .option("apple", "Apple")
+    .option("banana", "Banana")
+    .option_disabled("durian", "Durian")
+    .placeholder("Select a fruit...")
+    .size(SelectSize::Medium)
+    .w(240.0)
+    .on_change(|value| println!("selected: {value}"))
 ```
 
-### Grouped Options
+`.disabled(..)` makes the whole select inert; it takes a bool, Signal or Computed.
+
+The open list grows to 300px and then scrolls, and it opens with the chosen
+option in the middle. For a long list, `.virtual_rows(row_height)` builds only
+the rows in view, each `row_height` pixels tall, so hundreds of options open
+at once:
 
 ```rust
-select()
-    .child(select_trigger().child(select_value()))
-    .child(select_content()
-        .child(select_group()
-            .child(select_label("Fruits"))
-            .child(select_item("apple").child(text("Apple")))
-            .child(select_item("banana").child(text("Banana"))))
-        .child(select_separator())
-        .child(select_group()
-            .child(select_label("Vegetables"))
-            .child(select_item("carrot").child(text("Carrot")))
-            .child(select_item("broccoli").child(text("Broccoli")))))
+let year = ctx.use_signal("2026".to_string());
+
+cn::select(year)
+    .options((1900..=2100).map(|y| SelectOption::new(y.to_string(), y.to_string())))
+    .virtual_rows(32.0)
+```
+
+### Styling
+
+The trigger is one element with the class `cn-select-trigger`. It has a
+`disabled` attribute while disabled, `data-placeholder` while nothing is
+chosen and `data-state="open"` while its list is showing, so its look is
+rules, eased by a `transition`: a faint tint on `:hover`, a stronger one on
+`:active`, a darker border while open, and the disabled palette. The shown
+text inherits the trigger's `color`, which the placeholder and disabled rules
+dim. Restyle it with rules of your own:
+
+```css
+.cn-select-trigger[data-state="open"] { border-color: #16a34a; }
+```
+
+## Calendar
+
+A month of days to pick a date from, bound to a `Signal<Option<CalendarDay>>`:
+
+```rust
+let picked = ctx.use_signal(None::<CalendarDay>);
+
+cn::calendar(picked)
+    .week_start(1)          // Monday first; 0 (Sunday) is the default
+    .min_year(2020)
+    .max_year(2030)
+    .on_change(|day| println!("{}-{}-{}", day.year, day.month, day.day))
+```
+
+`CalendarDay` holds a year, a month from 1 to 12 and a day. `CalendarDay::today()`
+is the local date, and `add_days`, `add_months` and `weekday` do the date
+arithmetic. The month and year selects, or the buttons either side of them,
+turn the month. Dragging or a two-finger swipe across the days moves the
+month with it; let go far enough and it turns (leftward for the next), or it
+springs back. Moving the pointer off the days cancels it. Scrolling up and down still moves the page;
+choosing a day of the month before or after turns to it.
+Once a day has been clicked, the arrows move by a day or a week, Page Up and
+Page Down by a month, Home and End to the ends of the week, and Enter or Space
+choose.
+
+### Events
+
+`.events(..)` marks days with what is on them: meetings, the weather,
+deadlines. It takes a list, or a Signal or Computed of one, and the marks
+follow it in place. Up to three show along the bottom of a day, each a dot or,
+with `.icon(..)`, the event's icon:
+
+```rust
+let events = ctx.use_signal(vec![
+    CalendarEvent::new(CalendarDay::new(2026, 11, 3), "Standup").kind("meeting"),
+    CalendarEvent::new(CalendarDay::new(2026, 11, 4), "Rain")
+        .kind("rain")
+        .icon(to_svg(icons::CLOUD_RAIN, 8.0)),
+]);
+
+cn::calendar(picked).events(events)
+```
+
+`events_on(&events, day)` lists what is on a day, for showing beside the
+calendar.
+
+### Styling
+
+The parts are `.cn-calendar`, `-header`, `-caption`, `-nav` (with
+`data-step="prev"` or `"next"`), `-body`, `-weekdays`, `-weekday`, `-months`,
+`-page`, `-grid` and `-day`. A day carries `data-outside`, `data-today`,
+`data-selected`, `data-events`, `data-focus-visible` while the keys are on it,
+and `disabled` outside the allowed years. A turning month's grid carries
+`data-enter` while it slides in and `data-leaving` while it slides out, each
+`"next"` or `"prev"`, and slides by the `cn-calendar-*` keyframes. An event's
+mark is `.cn-calendar-event` with its `data-kind`, and `.cn-calendar-event--icon`
+when it is an icon; a dot takes its `background`, an icon its `color`:
+
+```css
+.cn-calendar-event[data-kind="rain"] { color: #38bdf8; }
+.cn-calendar-event[data-kind="deadline"] { background: var(--error); }
+.cn-calendar-day[data-today] { background: transparent; }
 ```
 
 ## Combobox
 
-Searchable select with autocomplete:
+Searchable select, bound to a `Signal<String>` holding the selected value:
 
 ```rust
-combobox()
-    .value(selected)
-    .on_change(|value| set_selected(value))
-    .child(combobox_trigger()
-        .child(combobox_input().placeholder("Search...")))
-    .child(combobox_content()
-        .child(combobox_empty().child(text("No results found")))
-        .child(combobox_item("react").child(text("React")))
-        .child(combobox_item("vue").child(text("Vue")))
-        .child(combobox_item("svelte").child(text("Svelte"))))
+let framework = ctx.use_signal(String::new());
+
+cn::combobox(framework)
+    .option("react", "React")
+    .option("vue", "Vue")
+    .option_disabled("angular", "Angular")
+    .placeholder("Select a framework...")
+    .size(ComboboxSize::Medium)
+    .w(240.0)
+    .allow_custom(false)
+    .on_change(|value| println!("selected: {value}"))
 ```
+
+Typing in the list's search field filters the options.
+
+### Styling
+
+The trigger is one element with the class `cn-combobox-trigger`. It has a
+`disabled` attribute while disabled and `data-state="open"` while its list is
+showing, so its border is rules, eased by a `transition`: darker on `:hover`,
+the focus border while open, and the disabled palette. The search field is a
+text input with the class `cn-combobox-search`. Restyle either with rules of
+your own.
 
 ## Slider
 
-Range slider:
+A number picked along a track, bound to a `Signal<f32>` or `Signal<f64>`:
 
 ```rust
-slider()
-    .value(volume)
+let volume = ctx.use_signal(50.0);
+
+cn::slider(volume)
     .min(0.0)
     .max(100.0)
     .step(1.0)
-    .on_change(|value| set_volume(value))
+    .label("Volume")
+    .show_value()
+    .on_change(|value| println!("volume: {value}"))
 ```
 
-### Range Slider
+Click where you want it or drag the thumb; the wheel steps it, and after a
+click the arrow keys, Page Up/Down and Home/End move it too. Without a step,
+an arrow or wheel step moves a hundredth of the range. `.size(SliderSize::Small)`
+sets the size, `.w(px)` the track's length (300px unless set), and
+`.disabled(..)` takes a bool, Signal or Computed and follows it in place.
+
+The slider is a `.cn-slider` row of `.cn-slider-fill`, `.cn-slider-thumb` and
+`.cn-slider-rest`, inside a `.cn-slider-field` with a `.cn-slider-header`
+(`.cn-slider-label`, `.cn-slider-value`) when it has a label or shows its value.
+Colours are those rules; `--cn-slider-fill-bg`, `--cn-slider-track-bg` and
+`--cn-slider-thumb-bg` recolour one. The thumb grows under the pointer and more
+while held, and a disabled slider carries `disabled`:
+
+```css
+.cn-slider:disabled > .cn-slider-fill { background: var(--border); }
+```
+
+For two ends on one control, use a [Number Range Gauge](#number-range-gauge).
+
+## Number Gauge
+
+A number shown as a fill, with the value written over it:
 
 ```rust
-slider()
-    .value_range(min_price, max_price)
-    .min(0.0)
-    .max(1000.0)
-    .on_change_range(|min, max| {
-        set_min_price(min);
-        set_max_price(max);
-    })
+let opacity = ctx.use_signal(64.0);
+
+cn::number_gauge(opacity)
+    .range(0.0..=100.0)              // the default
+    .step(1.0)                       // the default
+    .size(GaugeSize::Medium)         // Small, Medium, Large
+    .format(|n| format!("{n} %"))
+    .disabled(locked)                // a bool, Signal or Computed
+    .on_change(|n| println!("opacity: {n}"))
+```
+
+Drag it, click where you want it, or scroll over it. After a click the arrow
+keys, Page Up/Down and Home/End move it too. Values snap to the step.
+
+The gauge is as wide as its longest value needs, so it doesn't change width
+as you drag; `.w(px)` sets a width instead.
+
+### Number Range Gauge
+
+Two ends on one gauge, held in one `Signal<RangeInclusive<f64>>`:
+
+```rust
+let band = ctx.use_signal(18.0..=24.0);
+
+cn::number_range_gauge(band)
+    .range(10.0..=30.0)
+    .step(0.5)
+    .format(|r| format!("{}–{} °C", r.start(), r.end()))
+```
+
+Clicking or scrolling moves the nearer end. The ends never cross.
+
+### Styling
+
+Both are a `.cn-number-gauge` (the range one also `.cn-number-range-gauge`)
+holding `.cn-number-gauge-fill`, `.cn-number-gauge-thumb` and
+`.cn-number-gauge-rest`, with the value in `.cn-number-gauge-value`. The range
+gauge puts each face in a `.cn-number-gauge-layer` with
+`data-endpoint="lower"` or `"upper"`. The gauge has `data-state="dragging"`
+during a drag, `data-focus-visible` once a key has moved it, and `disabled`.
+Colours, the border, the radius per size (`.cn-number-gauge--sm`, `--md`,
+`--lg`) and the cursor are rules of `CN_STYLES`:
+
+```css
+.my-gauge > .cn-number-gauge-fill { background: color-mix(in srgb, #16a34a 25%, var(--input-bg)); }
+.my-gauge > .cn-number-gauge-thumb { color: #16a34a; }
+```
+
+```rust
+cn::number_gauge(opacity).class("my-gauge")
 ```
 
 ## Label
 
-```rust
-// Associated with input via for
-label("Email").for_id("email-input")
+Inputs, selects and checkboxes take a `.label(..)` of their own. A standalone
+label's text is a string, a `Signal<String>` or a `Computed<String>`, and
+follows a signal in place:
 
-// Direct child of input
-checkbox()
-    .child(label("Remember me"))
+```rust
+cn::label("Email").required()      // marks the field required
+cn::label("Notes").size(LabelSize::Small)
+cn::label(status)                  // a Signal<String>
 ```
 
 ## Form Layout Example
 
 ```rust
+use blinc_core::reactive::computed;
+use blinc_layout::widgets::text_input::{InputType, text_input_data};
+
+let name = text_input_data();
+let email = text_input_data();
+let country = ctx.use_signal(String::new());
+let accepted = ctx.use_signal(false);
+
+// Submit stays disabled until the terms are accepted.
+let blocked = computed(move |g| !g.get(accepted).unwrap_or(false));
+
 div()
     .flex_col()
-    .gap(24.0)
+    .gap(6.0) // 6 × 4px
     .max_w(400.0)
-    // Name field
+    .child(cn::input(&name).label("Name").placeholder("Ada Lovelace"))
     .child(
-        div().flex_col().gap(4.0)
-            .child(label("Name"))
-            .child(input()
-                .placeholder("John Doe")
-                .value(&name)
-                .on_change(|v| set_name(v)))
+        cn::input(&email)
+            .label("Email")
+            .input_type(InputType::Email)
+            .placeholder("ada@example.com"),
     )
-    // Email field
     .child(
-        div().flex_col().gap(4.0)
-            .child(label("Email"))
-            .child(input()
-                .input_type("email")
-                .placeholder("john@example.com")
-                .value(&email)
-                .on_change(|v| set_email(v)))
+        cn::select(country)
+            .label("Country")
+            .placeholder("Select a country...")
+            .option("us", "United States")
+            .option("uk", "United Kingdom")
+            .option("ca", "Canada"),
     )
-    // Country select
-    .child(
-        div().flex_col().gap(4.0)
-            .child(label("Country"))
-            .child(select()
-                .value(&country)
-                .on_change(|v| set_country(v))
-                .child(select_trigger().child(select_value()))
-                .child(select_content()
-                    .child(select_item("us").child(text("United States")))
-                    .child(select_item("uk").child(text("United Kingdom")))
-                    .child(select_item("ca").child(text("Canada")))))
-    )
-    // Terms checkbox
-    .child(
-        checkbox()
-            .checked(accepted_terms)
-            .on_change(|v| set_accepted_terms(v))
-            .child(label("I accept the terms and conditions"))
-    )
-    // Submit button
-    .child(
-        button("Submit")
-            .full_width(true)
-            .disabled(!accepted_terms)
-            .on_click(|| submit_form())
-    )
+    .child(cn::checkbox(accepted).label("I accept the terms and conditions"))
+    .child(cn::button("Submit").disabled(blocked).on_click(|_| submit()))
 ```
 
 ## Validation
 
-```rust
-let email = use_state_keyed("form_email", || String::new());
-let email_error = use_derived(|| {
-    let value = email.get();
-    if value.is_empty() {
-        None
-    } else if !value.contains('@') {
-        Some("Invalid email address")
-    } else {
-        None
-    }
-});
+An `Email` or `Number` input checks its own value and sets `data-invalid`
+while it fails, which the `.cn-input` rules show as a red border. For a
+message of your own, write it to a signal and show it in a label:
 
-div().flex_col().gap(4.0)
-    .child(label("Email"))
-    .child(input()
-        .value(&email)
-        .error(email_error.is_some())
-        .on_change({
-            let email = email.clone();
-            move |v| email.set(v)
-        }))
+```rust
+let email = text_input_data();
+let problem = ctx.use_signal(String::new());
+
+div()
+    .flex_col()
+    .gap(1.0)
     .child(
-        email_error.map(|err|
-            text(err).size(12.0).color(Color::RED)
-        )
+        cn::input(&email)
+            .label("Email")
+            .input_type(InputType::Email)
+            .on_change(move |value| {
+                problem.set(if value.is_empty() || value.contains('@') {
+                    String::new()
+                } else {
+                    "Enter an email address".into()
+                })
+            }),
     )
+    .child(cn::label(problem).size(LabelSize::Small))
 ```
