@@ -111,6 +111,7 @@ A GPU-accelerated, reactive UI framework for Rust.
 - [Card](Card)
 - [Dialog](Dialog)
 - [Form Components](Form-Components)
+- [Date, Time and Colour Pickers](Date-Time-and-Colour-Pickers)
 - [Navigation](Navigation)
 - [Feedback](Feedback)
 - [Layout](Layout)
@@ -163,3 +164,4 @@ A GPU-accelerated, reactive UI framework for Rust.
 ### Contributing
 
 - [Writing Examples](Writing-Examples)
+- [Testing](Testing)
