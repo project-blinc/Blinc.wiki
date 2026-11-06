@@ -1,34 +1,31 @@
 # Rich Text Editor
 
-Full editable rich text editor with cursor, selection, and inline
-formatting. Demonstrates every block kind and inline mark currently
-supported by the editor model:
+The built-in editor stores a structured document and supports selection, formatting and keyboard editing. Create its shared document once outside the UI builder so resizes and theme changes preserve edits.
 
-- Headings (H1–H3)
-- Paragraphs with mixed bold / italic / underline / strikethrough /
-  inline-code / colored / linked spans
-- Bullet and numbered lists, including nested lists via `indent`
-- Block quote
-- Horizontal divider
+```rust
+use blinc::layout::prelude::*;
+use blinc::layout::widgets::rich_text_editor::{
+    RichDocument, RichTextTheme, rich_text_editor, rich_text_state,
+};
+use blinc::core::Color;
 
-The editor follows the theme: with `RichTextTheme::default()` its colours
-are the default stylesheet's rules, `.blinc-rich-text` for the text,
-`.blinc-rich-text-marker`, `-quote-bar`, `-divider`, `-code` and
-`-selection` for the parts, and `.blinc-rte-toolbar` with its buttons for the
-selection toolbar. The caret is drawn in `--blinc-rich-text-caret`, the text
-colour when unset. Text keeps a colour of its own; build a document with
-`Color::TRANSPARENT` as its default so plain text takes the editor's.
-`RichTextTheme::dark()` and `light()` are fixed palettes.
+let document = rich_text_state(RichDocument::from_markdown(
+    "## Your ideas\n\nWrite **something meaningful**.", Color::TRANSPARENT,
+));
+let editor = rich_text_editor(&document, RichTextTheme::default(), 380.0);
+```
 
-<iframe
-  src="../../examples/rich_text_editor_demo/index.html"
-  width="100%"
-  height="560"
-  loading="lazy"
-  style="border:1px solid #45475a;border-radius:8px;background:#181825;"
-  title="Blinc rich_text_editor_demo example"
-></iframe>
+Transparent document colours inherit the editor's CSS text colour. Explicit span colours are document formatting and remain explicit when the theme changes.
 
-> **Tip:** Some demos are best viewed in a full browser window. Click "Open in a new tab" below for the full experience.
+The editor supports pointer selection, arrow navigation, typing, Enter, Backspace and platform editing shortcuts. Focus the editor before using formatting shortcuts. The shared document holds the content; derive application feedback from document changes rather than rebuilding the editor for every keystroke.
 
-[Open in a new tab](../../examples/rich_text_editor_demo/index.html) · [View source on GitHub](https://github.com/project-blinc/Blinc/blob/main/examples/blinc_app_examples/examples/rich_text_editor_demo.rs)
+Restyle `.blinc-rich-text` using application CSS after the widget layer:
+
+```css
+.blinc-rich-text {
+  color: var(--text-primary);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+```

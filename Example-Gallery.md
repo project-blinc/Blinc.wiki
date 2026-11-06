@@ -60,6 +60,6 @@ manageable.
 - [**Theme System**](Theme-System) — This example demonstrates the Blinc theming system capabilities:
 - [**Timeline Animation**](Timeline-Animation) — This example demonstrates timeline-based animations using the stateful API:
 - [**Typography**](Typography) — This example demonstrates typography helpers:
-- [**Video Player**](Video-Player) — Demonstrates the video_player widget with `blinc_media::VideoPlayer` instance and controls.
+- [**Video Player**](Video-Player) — Demonstrates the video_player widget with `blinc::media::VideoPlayer` instance and controls.
 - [**Wet Glass**](Wet-Glass) — Procedural wet-window effect with real light refraction through water drops.
 - [**Windowed Application**](Windowed-Application) — This example demonstrates how to create a windowed Blinc application

@@ -8,8 +8,8 @@ The examples use these imports. `ctx` is the `WindowedContext` supplied to
 the application builder:
 
 ```rust
-use blinc_cn::prelude::*;
-use blinc_layout::prelude::{div, text};
+use blinc::cn::prelude::*;
+use blinc::layout::prelude::{div, text};
 ```
 
 ## Open a Dialog
@@ -79,7 +79,7 @@ Create editor data once and clone its handle into the deferred body. Input
 changes can update a Signal that the confirmation callback reads:
 
 ```rust
-use blinc_layout::widgets::text_input::text_input_data;
+use blinc::layout::widgets::text_input::text_input_data;
 
 let name_data = text_input_data();
 let name = ctx.use_signal(String::new());
@@ -157,6 +157,9 @@ edge directly. `SheetSize` is `Small`, `Medium`, `Large` or `Full`.
 `.show_close(false)` hides the close button; `.on_close(|| ...)` observes
 dismissal. The title and description accept reactive values.
 
+Sheet and Drawer close controls are standard ghost icon buttons. Their existing
+`.cn-sheet-close` and `.cn-drawer-close` classes remain available for styling.
+
 ## Drawer
 
 A drawer is a left or right navigation panel, with the left as the default:
@@ -189,8 +192,9 @@ uses `.cn-dialog-title` and `.cn-dialog-description`; sheets use
 `.cn-sheet-title` and `.cn-sheet-description`; drawers use `.cn-drawer-title`.
 Add a panel class with `.class("...")` and override it in application CSS.
 
-The overlay wrapper carries `data-motion="enter"` or `"exit"`. It remains
-mounted while its exit animation plays. The backdrop is `.overlay-backdrop`.
+The overlay wrapper carries `data-motion="enter"` or `"exit"` and remains
+mounted while its exit animation plays. Child transforms stay inside that
+motion, so rotated icons slide with the panel. The backdrop is `.overlay-backdrop`.
 
 | Overlay | Motion wrapper | Default motion |
 | --- | --- | --- |

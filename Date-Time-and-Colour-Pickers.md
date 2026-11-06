@@ -10,9 +10,15 @@ existing fields; `on_change` runs only for changed user edits. Install
 that calendar in a popover and shows its selected date in a compact trigger.
 It uses the same `CalendarDay` and `Signal<Option<CalendarDay>>` model.
 
+Calendar selection uses `--cn-calendar-selected-bg` (default `--primary`) and
+`--cn-calendar-selected-color` (default `--text-inverse`). Event dots and icons
+use the selected foreground colour while their day is selected, then return to
+application colours. These colours follow the
+[protected selection rules](CSS-Styling).
+
 ```rust
-use blinc_cn::prelude::*;
-use blinc_core::reactive::signal;
+use blinc::cn::prelude::*;
+use blinc::core::reactive::signal;
 
 let selected = signal(None::<CalendarDay>);
 let disabled = signal(false);
@@ -60,8 +66,8 @@ the popup lives in the overlay layer, outside the trigger's descendants.
 ## Time Picker
 
 ```rust
-use blinc_cn::prelude::*;
-use blinc_core::reactive::{computed, signal};
+use blinc::cn::prelude::*;
+use blinc::core::reactive::{computed, signal};
 
 let time = signal(TimeOfDay::new(14, 30, 0).unwrap());
 let disabled = signal(false);
@@ -172,8 +178,8 @@ rows and small footer actions.
 ## Colour Picker
 
 ```rust
-use blinc_cn::prelude::*;
-use blinc_core::{Color, reactive::signal};
+use blinc::cn::prelude::*;
+use blinc::core::{Color, reactive::signal};
 
 let color = signal(Color::from_hex(0x6366f1));
 let disabled = signal(false);

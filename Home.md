@@ -80,6 +80,7 @@ A GPU-accelerated, reactive UI framework for Rust.
 - [Setup & Build](Setup-Build)
 - [Examples](Examples)
 - [Fonts & Assets](Fonts-Assets)
+- [Component Catalog](Component-Catalog)
 
 ### Core Concepts
 
@@ -109,6 +110,8 @@ A GPU-accelerated, reactive UI framework for Rust.
 - [Overview](Overview)
 - [Button](Button)
 - [Card](Card)
+- [Icons](Icons)
+- [Typography](Typography)
 - [Dialog](Dialog)
 - [Form Components](Form-Components)
 - [Date, Time and Colour Pickers](Date-Time-and-Colour-Pickers)
@@ -122,9 +125,12 @@ A GPU-accelerated, reactive UI framework for Rust.
 - [Buttons & Inputs](Buttons-Inputs)
 - [Text & Rich Text](Text-Rich-Text)
 - [Code Editor](Code-Editor)
+- [Rich Text Editor](Rich-Text-Editor)
 - [Scroll Containers](Scroll-Containers)
 - [Virtualized List](Virtualized-List)
 - [Canvas Drawing](Canvas-Drawing)
+- [Gestures](Gestures)
+- [Notched Surfaces](Notched-Surfaces)
 - [Images & SVG](Images-SVG)
 - [Audio & Video](Audio-Video)
 - [Markdown Rendering](Markdown-Rendering)
@@ -150,7 +156,7 @@ A GPU-accelerated, reactive UI framework for Rust.
 - [Flow Shaders](Flow-Shaders)
 - [3D Rendering](3D-Rendering)
 - [Custom GPU Passes](Custom-GPU-Passes)
-- [Hot-reload (experimental)](Hot-reload-experimental)
+- [Hot reloading](Hot-reloading)
 
 ### Architecture
 

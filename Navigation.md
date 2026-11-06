@@ -5,9 +5,9 @@ Install `cn_bundle()` as described in [Getting Started](overview.md).
 Examples use these imports and the application builder's `ctx`:
 
 ```rust
-use blinc_cn::prelude::*;
-use blinc_layout::binding::IntoReactive;
-use blinc_layout::prelude::{Text, div, text};
+use blinc::cn::prelude::*;
+use blinc::layout::binding::IntoReactive;
+use blinc::layout::prelude::{Text, div, text};
 ```
 
 ## Tabs
@@ -107,6 +107,15 @@ key opens at the focused target; right-click opens at the pointer. The menu shar
 the dropdown's arrow, activation and dismissal keys. The returned overlay
 handle can close the menu programmatically.
 
+Add SVG icons with `item_with_icon`; the menu aligns each icon with its label:
+
+```rust
+context_menu().at(x, y)
+    .item_with_icon("Duplicate", blinc::icons::to_svg(blinc::icons::icons::COPY, 16.0), || {})
+    .item_with_icon("Share", blinc::icons::to_svg(blinc::icons::icons::SHARE_2, 16.0), || {})
+    .show();
+```
+
 ## Menubar
 
 A menubar owns several menus. Each `.menu(label, configure)` receives a
@@ -188,7 +197,7 @@ The collapse state is a `Signal<bool>`. Click handlers can also update a
 page signal, which the content binds independently:
 
 ```rust
-use blinc_core::reactive::computed;
+use blinc::core::reactive::computed;
 
 let collapsed = ctx.use_signal(false);
 let page = ctx.use_signal("Dashboard".to_string());

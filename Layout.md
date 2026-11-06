@@ -6,8 +6,8 @@ around application content. Install `cn_bundle()` as described in
 builder's `ctx`:
 
 ```rust
-use blinc_cn::prelude::*;
-use blinc_layout::prelude::{div, img, text};
+use blinc::cn::prelude::*;
+use blinc::layout::prelude::{div, img, text};
 ```
 
 ## Avatar
@@ -88,6 +88,17 @@ aspect_ratio(16.0 / 9.0)
 
 Convenience builders include `aspect_ratio_16_9()`, `aspect_ratio_4_3()`,
 `aspect_ratio_square()`, `aspect_ratio_9_16()` and `aspect_ratio_21_9()`.
+
+CSS `aspect-ratio` changes the container's native layout constraint. Set one dimension and let the other follow it; setting both width and height explicitly fixes both dimensions.
+
+```css
+.cn-aspect-ratio {
+    width: 240px;
+    aspect-ratio: 4 / 3;
+}
+```
+
+The gallery compares all eight presets, including 3:2, 2:3 and 3:4. Values may be a positive number, a positive fraction such as `16 / 9`, or `auto` to clear the constraint.
 
 ## Scroll Area
 
@@ -180,6 +191,21 @@ accordion().item_with_state("help", "Help", open, || {
 
 Each section's trigger and body use `.cn-accordion-trigger` and
 `.cn-accordion-content`, with `data-state="open"` or `"closed"`.
+Content wrappers and spacing belong to the application. Accordion renders the
+body returned by the closure directly; add your own padded container when needed:
+
+```rust
+accordion().item("help", "Help", || {
+    div().class("help-copy").child(text("How can we help?"))
+})
+```
+
+```css
+.help-copy { padding: 12px; }
+```
+
+Keep padding on that caller-owned container so `.cn-accordion-content` can fold
+to zero height.
 Override those rules instead of selecting colours in the body builder.
 
 ## Resizable
