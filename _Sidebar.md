@@ -85,6 +85,7 @@
 - [CSS Styling](CSS-Styling)
 - [Theming](Theming)
 - [Event Handling](Event-Handling)
+- [Accessibility](Accessibility)
 - [State Management](State-Management)
 - [Lists & Conditional Content](Lists-Conditional-Content)
 - [Element Refs](Element-Refs)
