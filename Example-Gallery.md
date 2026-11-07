@@ -9,7 +9,7 @@ here — no per-target forks. See the
 convention that makes this work.
 
 Click any card to open the example in a focused view with a
-lazy-loaded iframe. Each demo spawns its own WebGPU context, so
+lazily started demo. Each demo spawns its own WebGPU context, so
 loading more than ~8 at once will start hitting Chrome's
 per-tab GPU context limit — the per-example pages keep that
 manageable.
@@ -21,6 +21,7 @@ manageable.
 - [**Carousel Demo - Selector API Showcase**](Carousel-Demo---Selector-API-Showcase) — Demonstrates the new selector API features:
 - [**Chrome-Style Tabs**](Chrome-Style-Tabs) — Demonstrates the notch element in "reverse" mode: instead of a dropdown
 - [**blinc_cn Components**](blinc-cn-Components) — Showcases all available blinc_cn components in a scrollable grid layout.
+- [**Run with `cargo run -p blinc_app_examples --features cn --example cn_pickers_demo`.**](Run-with-cargo-run--p-blinc-app-examples---features-cn---example-cn-pickers-demo) — Auto-built from the cross-target source.
 - [**Code Element**](Code-Element) — Demonstrates both read-only code display and editable code editor.
 - [**Complex SVG**](Complex-SVG) — Displays an SVG at various sizes to test rasterization quality,
 - [**CSS Debug**](CSS-Debug) — Tests three known CSS issues:
@@ -28,9 +29,9 @@ manageable.
 - [**Layer Effects**](Layer-Effects) — Showcases GPU-accelerated layer effects including:
 - [**Emoji and HTML Entities**](Emoji-and-HTML-Entities) — This example demonstrates:
 - [**@flow Shader**](flow-Shader) — Demonstrates the @flow DAG-based shader system.
-- [**Fluid Surface**](Fluid-Surface) — Combines `@flow` GPU shaders with `pointer-query` CSS-driven interaction.
+- [**Fluid Surface**](Fluid-Surface) — Combines a canvas flow shader with `pointer-query` CSS-driven interaction.
 - [**Skeleton animation with glTF + `blinc_canvas_kit`.**](Skeleton-animation-with-glTF-blinc-canvas-kit) — Loads Sketchfab's buster_drone (39 meshes, 92 nodes, one 25-second
-- [**`DrawContext::run_gpu_pass` end-to-end demo.**](DrawContextrun-gpu-pass-end-to-end-demo) — Shows the same pattern a user would reach for if they wanted to
+- [**Gpu Pass Demo**](Gpu-Pass-Demo) — Auto-built from the cross-target source.
 - [**Image CSS Styling**](Image-CSS-Styling) — Demonstrates CSS properties that work on images via stylesheets:
 - [**Image Layer Test**](Image-Layer-Test) — Tests the rendering order of images vs primitives (paths, backgrounds).
 - [**Keyframe Animation Canvas**](Keyframe-Animation-Canvas) — Demonstrates keyframe animations with the canvas element for:
@@ -60,6 +61,5 @@ manageable.
 - [**Theme System**](Theme-System) — This example demonstrates the Blinc theming system capabilities:
 - [**Timeline Animation**](Timeline-Animation) — This example demonstrates timeline-based animations using the stateful API:
 - [**Typography**](Typography) — This example demonstrates typography helpers:
-- [**Video Player**](Video-Player) — Demonstrates the video_player widget with `blinc::media::VideoPlayer` instance and controls.
 - [**Wet Glass**](Wet-Glass) — Procedural wet-window effect with real light refraction through water drops.
 - [**Windowed Application**](Windowed-Application) — This example demonstrates how to create a windowed Blinc application
