@@ -135,7 +135,7 @@ let open = ctx.use_signal(false);
 div().flex_col()
     .child(CollapsibleTrigger::new("Show details", open))
     .child(collapsible(open).content(|| {
-        div().child(text("Details remain mounted while this section folds."))
+        div().child(text("Built when the section first opens, then kept."))
     }))
 ```
 
@@ -150,8 +150,10 @@ collapsible_section("Details", open, || {
 })
 ```
 
-There are no separate `collapsible_trigger()` or `collapsible_content()`
-functions. The parts are `.cn-collapsible-trigger`, `.cn-collapsible-content`
+The body is built the first time the section opens and kept after: closing
+folds it without tearing it down, so it keeps its state and eases shut, and a
+section that is never opened costs nothing. There are no separate
+`collapsible_trigger()` or `collapsible_content()` functions. The parts are `.cn-collapsible-trigger`, `.cn-collapsible-content`
 and `.cn-chevron`; their `data-state` is `open` or `closed`. CSS sets the
 closed height and chevron transform, with theme-timed expansion.
 
@@ -170,6 +172,8 @@ accordion()
         div().child(text("Blinc 0.6 requires Rust 1.89 or newer."))
     })
 ```
+
+As with a collapsible, a section's body is built when it first opens and kept.
 
 `.multi_open()` allows several sections to stay open:
 
@@ -232,8 +236,37 @@ resizable_group().vertical()
     .panel(resizable_panel().flex_grow().child(text("Bottom panel")))
 ```
 
+A panel's `visible` takes a bool, a signal or a computed. While it is false the
+panel and the handle beside it leave layout and the flexible panels take the
+space, in place with no rebuild. Shown again, the panel has the size it had,
+which is how a collapsible bottom panel or sidebar is built:
+
+```rust
+let panel_open = signal(true);
+resizable_group().vertical()
+    .panel(resizable_panel().flex_grow().child(text("Editor area")))
+    .panel(resizable_panel().default_size(160.0).visible(panel_open)
+        .child(text("Output area")))
+```
+
+A fixed panel's `collapsed(when, size)` folds it to `size` pixels instead, below
+its minimum and without its handle, and opens it again at the size it had. A
+sidebar that folds to its icon rail is one panel holding both:
+
+```rust
+let inspector_open = signal(true);
+resizable_group().horizontal()
+    .panel(resizable_panel().default_size(340.0).min_size(260.0)
+        .collapsed(computed(move |g| !g.get(inspector_open).unwrap_or(true)), 43.0)
+        .child(div().flex_row().child(rail).child(inspector.visible(inspector_open))))
+    .panel(resizable_panel().flex_grow().child(text("Main area")))
+```
+
 The `.cn-resizable-handle` contains `.cn-resizable-line`. Its hover and
-`data-state="dragging"` rules control the line's appearance. There is no
+`data-state="dragging"` rules control the line's appearance. `handle_thickness`
+sets the line's width and `handle_hit_padding` how far the grab area reaches
+past it on each side; the gap between two panels is the line plus twice the
+padding. There is no
 standalone `resizable_handle()` builder.
 
 ## Split Pane Example
