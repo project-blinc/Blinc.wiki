@@ -97,6 +97,7 @@ A GPU-accelerated, reactive UI framework for Rust.
 ### Animation
 
 - [Spring Physics](Spring-Physics)
+- [Animation Descriptors](Animation-Descriptors)
 - [Keyframe Timelines](Keyframe-Timelines)
 - [Motion Containers](Motion-Containers)
 - [Layout Animations (FLIP)](Layout-Animations-FLIP)
