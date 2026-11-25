@@ -115,6 +115,7 @@
 - [Form Components](Form-Components)
 - [Date, Time and Colour Pickers](Date-Time-and-Colour-Pickers)
 - [Rich Text Editor](Rich-Text-Editor)
+- [Code Editor](Code-Editor)
 - [Navigation](Navigation)
 - [Feedback](Feedback)
 - [Layout](Layout)
@@ -170,3 +171,4 @@
 
 - [Writing Examples](Writing-Examples)
 - [Testing](Testing)
+- [Writing Component Styles](Writing-Component-Styles)
