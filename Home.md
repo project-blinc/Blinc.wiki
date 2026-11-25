@@ -15,6 +15,7 @@ A GPU-accelerated, reactive UI framework for Rust.
 ### Migrating
 
 - [From 0.5 to 0.6](From-05-to-06)
+- [From 0.6 to 0.7](From-06-to-07)
 
 ### Mobile Development
 
@@ -117,6 +118,7 @@ A GPU-accelerated, reactive UI framework for Rust.
 - [Dialog](Dialog)
 - [Form Components](Form-Components)
 - [Date, Time and Colour Pickers](Date-Time-and-Colour-Pickers)
+- [Rich Text Editor](Rich-Text-Editor)
 - [Navigation](Navigation)
 - [Feedback](Feedback)
 - [Layout](Layout)
@@ -127,7 +129,6 @@ A GPU-accelerated, reactive UI framework for Rust.
 - [Buttons & Inputs](Buttons-Inputs)
 - [Text & Rich Text](Text-Rich-Text)
 - [Code Editor](Code-Editor)
-- [Rich Text Editor](Rich-Text-Editor)
 - [Scroll Containers](Scroll-Containers)
 - [Virtualized List](Virtualized-List)
 - [Canvas Drawing](Canvas-Drawing)
