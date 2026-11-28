@@ -239,7 +239,10 @@ is nearly black, not white; percentages are read as percentages.
 #card { border-radius: 12px; }
 #avatar { border-radius: 50px; }          /* Circle */
 #card { border-radius: var(--radius-lg); } /* Theme token */
+#tab { border-radius: 8px; border-bottom-left-radius: 0; } /* One corner square */
 ```
+
+`border-top-left-radius`, `border-top-right-radius`, `border-bottom-right-radius` and `border-bottom-left-radius` each set one corner, as one length or percentage. A `border-radius` declared after them replaces all four corners.
 
 ### Corner Shape
 
@@ -488,6 +491,7 @@ Overflow fade is animatable — combine with transitions for hover-triggered sof
     font-weight: 700;               /* 100-900 or thin/light/normal/bold/black */
     line-height: 1.5;
     letter-spacing: 0.5px;
+    word-spacing: 4px;               /* normal | px | em */
     text-align: center;              /* left | center | right */
     text-decoration: underline;      /* none | underline | line-through */
     text-decoration-color: #ff0000;
@@ -496,6 +500,8 @@ Overflow fade is animatable — combine with transitions for hover-triggered sof
     white-space: nowrap;             /* normal | nowrap | pre | pre-wrap */
 }
 ```
+
+Text takes `letter-spacing` and `word-spacing` from its own rule or from a container around it. A `.letter_spacing(..)` or `.word_spacing(..)` call on the text wins over a container. `rich_text` does not follow these properties yet.
 
 ---
 
@@ -673,7 +679,7 @@ Define multi-step animations:
 
 ### Animatable Keyframe Properties
 
-All these properties can be used inside `@keyframes`:
+All these properties can be used inside `@keyframes`. A longhand such as `padding-left`, `margin-top` or `border-top-left-radius` animates only the side or corner that it names.
 
 - `opacity`, `transform`, `background`, `border-color`, `border-width`, `border-radius`
 - `box-shadow`, `text-shadow`, `outline`, `color`, `font-size`
