@@ -174,19 +174,23 @@ let (x, y, scale) = timeline.lock().unwrap().configure(|t| {
 ```
 
 A CSS keyframe animation of `transform` alone (translate, scale, rotate) on
-an element with no `transform` of its own is the cheapest kind: the element
+an element with no `transform` of its own is the cheapest kind, whatever its
+`transform-origin`: the element
 is painted once and the renderer moves it each frame, its text, images, SVG
 icons and nested animations included, with no texture held for it. An element
 with a `clip-path` polygon or path is moved the same way, its clip turning and
 moving with it, so a `cn::spinner` turns without painting again. So is a CSS
 transition of `transform` that scales uniformly, which may start and end on
-poses with a `transform` of their own (a card lifted on hover), and a
-keyframe animation or a transition of `opacity` on an element that paints a
-single filled rectangle: a solid background and no border, outline, shadow,
-children or effect, such as a skeleton placeholder. A transition that
-changes a colour, a shadow or anything else along with the transform is not
-moved that way, and neither is an element that paints more than a filled
-rectangle, because a fade has to treat its overlapping draws as one picture.
+poses with a `transform` of their own (a card lifted on hover) and may change a
+solid background along the way (a button that shrinks and changes shade while
+pressed), and a keyframe animation or a transition of `opacity` on an element
+that paints a single filled rectangle: a solid background and no border,
+outline, shadow, children or effect, such as a skeleton placeholder. A
+transition begins with one full frame, and may end with one. A transition that
+changes a text or border colour, a shadow or anything else along with the
+transform is not moved that way, and neither is an element that paints more
+than a filled rectangle under a fade, because a fade has to treat its
+overlapping draws as one picture.
 Those are painted once into a texture and the compositor moves it each frame,
 or, where the subtree cannot be a texture, painted again every frame. A
 texture holds only while nothing in the subtree is drawn in a pass of its
@@ -198,6 +202,12 @@ share one offscreen atlas and are composited in one pass, so the cost of the
 grid does not grow by a few render passes per card. Cards against the edge of
 the window are in the atlas too, and a grid of equal cards that each fade by a
 motion binding is moved by rows like any other bound node.
+
+The same holds inside an overlay. A dialog, sheet, drawer, toast, popover,
+tooltip, hover card or context menu that enters or leaves by its CSS rules is
+painted once, with its backdrop, and then moved and faded, apart from a full
+frame where one of its animations ends. A list drawn inline in the page, such as
+an open cn select, is still painted again on every frame while it animates.
 
 While the only thing moving is a CSS animation of opacity or colour that repeats, an
 indeterminate progress bar or a skeleton, the window draws 30 frames a second, not
@@ -319,7 +329,7 @@ These changes trip the compositor fast path and require a full walker run:
 | Animating `clip-path` inset / circle radius             | Damage-rect path can't patch in place     |
 | Animating `filter: blur(…)` or `backdrop-filter`        | Out of scope for `apply_css_deltas`       |
 | Scrolling a container that is not moved by rows         | Cache invalidated by scroll offset        |
-| Overlay / dialog / sheet open or close                  | Layer composition changes                 |
+| Overlay / dialog / sheet open or close                  | Its content is added or removed, one frame |
 | Stateful flips that change child structure              | Subtree rebuild                           |
 | CSS animation on a subtree with text, SVG or canvas     | Painted every frame instead of baked      |
 
