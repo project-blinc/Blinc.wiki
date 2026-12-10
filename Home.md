@@ -175,4 +175,5 @@ A GPU-accelerated, reactive UI framework for Rust.
 
 - [Writing Examples](Writing-Examples)
 - [Testing](Testing)
+- [Test Bench](Test-Bench)
 - [Writing Component Styles](Writing-Component-Styles)

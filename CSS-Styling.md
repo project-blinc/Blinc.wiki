@@ -131,9 +131,20 @@ Blinc matches these pseudo-classes as the element's state changes.
 #button:hover   { transform: scale(1.02); }
 #button:active  { transform: scale(0.98); }
 #button:focus   { box-shadow: 0 0 0 3px #3b82f6; }
+.field:focus-within { border-color: #3b82f6; }
 #button:disabled { opacity: 0.5; }
 #checkbox:checked { background: #3b82f6; }
+#checkbox:indeterminate { background: #93c5fd; }
 ```
+
+`:hover` and `:active` follow the pointer. `:focus` and `:focus-within` follow the keyboard focus. When
+the user clicks an element that takes the focus, such as a text input, or presses Tab, the focus
+moves. `:focus` matches the element that has the focus. `:focus-within` matches that element and each
+of its ancestors. While an input in a field has the focus, `.field:focus-within` styles the field.
+
+`:disabled`, `:checked` and `:indeterminate` match attributes of the element, not the pointer or the
+focus. When the attribute changes, Blinc restyles the element. In Rust,
+`Div::attr("indeterminate", "")` sets one on a `div()`.
 
 ### Structural Pseudo-Classes
 
@@ -142,14 +153,27 @@ Blinc matches these pseudo-classes as the element's state changes.
 .item:last-child      { border-radius: 0 0 12px 12px; }
 .item:only-child      { border-radius: 12px; }
 .item:nth-child(2)    { background: #f0f0f0; }
+.item:nth-child(even) { background: #f6f6f6; }
+.item:nth-child(3n+1) { opacity: 0.8; }
+.item:nth-child(-n+3) { font-weight: bold; }
 .item:nth-last-child(1) { font-weight: bold; }
 .item:first-of-type   { color: red; }
 .item:last-of-type    { color: blue; }
 .item:nth-of-type(3)  { opacity: 0.5; }
+.item:nth-last-of-type(2) { opacity: 0.5; }
 .item:only-of-type    { border: 2px solid green; }
 :empty                { display: none; }
 :root                 { --primary: #3b82f6; }
 ```
+
+`:nth-child()`, `:nth-last-child()`, `:nth-of-type()` and `:nth-last-of-type()` take a number,
+`even`, `odd`, or a form `An+B` such as `3n+1` or `-n+3`. Positions count from 1 among the siblings
+of the element. `:nth-last-child()` counts from the last sibling. Blinc has one element type, so
+`:nth-of-type()` counts the same siblings as `:nth-child()`.
+
+Blinc's CSS engine skips a rule whose selector has an unsupported pseudo-class, and reports a
+warning. A browser skips such a rule too. `Stylesheet::parse_with_errors` returns the warning. See
+[Error Handling](#error-handling). `:user-invalid` is not supported yet.
 
 ### Functional Pseudo-Classes
 
@@ -221,6 +245,7 @@ In `rgb()`, numbers use the 0 to 255 scale, while percentages use the 0% to
 #el { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
 #el { background: linear-gradient(to right, red, blue); }
 #el { background: linear-gradient(to bottom right, #fff, #000); }
+#el { background: linear-gradient(90deg, #ddd -60%, #fff -30%, #ddd 0%); }
 
 /* Radial gradient */
 #el { background: radial-gradient(circle, red, blue); }
@@ -232,6 +257,38 @@ In `rgb()`, numbers use the 0 to 255 scale, while percentages use the 0% to
 /* Background image */
 #el { background: url("path/to/image.jpg"); }
 ```
+
+A color stop can name a position as a percentage. The first stop starts at 0% and the last stop ends
+at 100%, unless that stop names a position. Stops with no position are spaced evenly between the
+nearest stops that have one. A position in pixels counts as no position. A stop can sit below 0% or
+above 100%. It then lies before the start or past the end of the gradient line, which is the line
+the colors run along.
+
+### currentColor
+
+`currentColor` is the `color` of the element. It works wherever a color does, in `background`,
+`border`, `border-color`, `outline-color`, `fill`, `stroke` and gradient stops, and in `box-shadow`.
+
+```css
+.tag     { color: #3b82f6; border: 1px solid currentColor; }
+.tag-dot { width: 6px; height: 6px; background: currentColor; }
+```
+
+An element reads the `color` of the rules that match it. Without one, it reads the `color` of the
+nearest ancestor that has one. In the example, a `.tag-dot` inside a `.tag` is blue:
+
+```rust
+div().class("tag").child(div().class("tag-dot"))
+```
+
+A rule with a pointer or focus state, such as `:hover`, can set the `color` too:
+
+```css
+.tag:hover { color: #1d4ed8; }
+```
+
+While the pointer is over a `.tag`, the `.tag-dot` background is `#1d4ed8`. When the pointer leaves,
+the background returns to `#3b82f6`.
 
 ### Border Radius
 
@@ -426,8 +483,17 @@ Blinc reads the following sizing, spacing, and flexbox properties from CSS.
     right: 0;
     bottom: 0;
     left: 10px;
-    inset: 0;           /* shorthand for all four */
+    inset: 0;           /* shorthand: one to four values, in the order of margin */
 }
+```
+
+`top`, `right`, `bottom`, `left` and `inset` can be `auto`. With `auto`, that side sets no offset,
+and the box takes the place layout gives it with no offset on that side. A rule with `right: auto`
+therefore takes back a `right` offset that an earlier rule set.
+
+```css
+.badge        { position: absolute; right: 8px; }
+.badge.inline { right: auto; }
 ```
 
 ### Overflow
@@ -1138,6 +1204,82 @@ Define reusable values with custom properties:
 #el { background: var(--undefined-color, #333); }
 ```
 
+### Setting a Variable in a Rule
+
+A rule can set a custom property, a variable such as `--thumb-size`, on any element it matches. The
+elements inside them inherit the value. A `var()` reads the value of the element it styles. The
+nearest setting wins. Of two rules on one element, the same cascade as for any other property picks
+the winner. An element that no rule sets it on reads the `:root` value, or the fallback of the `var()`.
+
+```css
+.switch                 { --thumb-size: 18px; }
+.switch[data-size="sm"] { --thumb-size: 14px; }
+
+.switch-thumb {
+    width: var(--thumb-size);
+    height: var(--thumb-size);
+}
+```
+
+Here a `.switch-thumb` inside a small switch is 14px wide, and one inside any other switch is 18px.
+A custom property can read another one, as in `--track: calc(var(--thumb-size) * 2)`. A custom property
+that reads itself is not set, and a `var()` that reads it takes its fallback.
+
+#### A class that a signal turns on or off
+
+A class or an attribute that a signal turns on or off can set a custom property too. A signal is a
+reactive value that Blinc watches. When the class or the attribute comes on or goes off, the rules
+that read the property read the new value. This holds on that element and inside it. The same holds
+for the `color` that `currentColor` reads and the `font-size` that `em` reads. See
+[Length Units](#length-units) for `em`.
+
+```css
+.switch         { --thumb-size: 18px; }
+.switch:checked { --thumb-size: 24px; }
+```
+
+`:checked` matches a `.switch` that has the `checked` attribute. While a signal keeps that attribute
+on the switch, a `.switch-thumb` inside it is 24px wide. Without the attribute, it is 18px wide.
+
+#### Pointer and focus states
+
+A rule with a pointer or focus state can set a custom property. The value applies only while the
+state holds. The states are `:hover`, `:active`, `:focus` and `:focus-within`. A rule that reads the
+property, on that element or inside it, follows the state. To ease the change, put a `transition` on
+the property that holds the `var()`, as the example does for `background-color`.
+
+```css
+.button         { --tint: #3b82f6; background: var(--tint); transition: background-color 200ms; }
+.button:hover   { --tint: #60a5fa; }
+.button .label  { color: var(--tint); }
+```
+
+While the pointer is over the button, its background and its label use `#60a5fa`. When the pointer
+leaves, they use `#3b82f6` again. When such a rule matches an element, a state change reads again
+the rules of every element inside it. The cost grows with the number of those elements, so put such
+a rule on a small element and not on a wide container. A stylesheet with no such rule does not pay
+it.
+
+#### Keyframes
+
+A keyframe block of `@keyframes`, such as `from` or `to`, can read `var()`, `currentColor` and a
+length in `em`. When the animation starts, it reads them for the element that plays it. A custom
+property that the element or an ancestor sets wins over the same property in `:root`.
+
+```css
+@keyframes glow {
+  from { background-color: transparent; }
+  to   { background-color: var(--glow, #60a5fa); }
+}
+.badge        { animation: glow 600ms ease-out forwards; }
+.badge.danger { --glow: #f87171; }
+```
+
+A `.badge` without `.danger` fades to `#60a5fa`. A `.badge.danger` fades to `#f87171`. The animation
+keeps the values that it read at its start. Unlike a rule, it does not follow a later change to the
+element, such as a new class or a hover. A `currentColor` in a keyframe is the `color` of the
+element, and a length in `em` is its font size.
+
 ### Accessing Variables in Rust
 
 ```rust
@@ -1442,12 +1584,32 @@ unmatched until you supply the values.
 |------|-------------|---------|
 | `px` | Pixels (default) | `12px` |
 | `%` | Percentage of parent | `50%` |
+| `em` | The font size of the element, or of its parent in `font-size` | `1.5em` |
 | `sp` | Spacing units (1sp = 4px) | `4sp` = 16px |
 | `deg` | Degrees (angles) | `45deg` |
 | `turn` | Full turns (angles) | `0.25turn` = 90deg |
 | `rad` | Radians (angles) | `1.5708rad` ≈ 90deg |
 | `ms` | Milliseconds (time) | `300ms` |
 | `s` | Seconds (time) | `0.3s` |
+
+An `em` is the font size of the element the rule styles. In `font-size` itself, it is the font size
+of the parent. An element takes its font size from the `font-size` of a rule that matches it. Without
+one, the element inherits the font size of its parent. When no rule or ancestor gives one, it is 14px.
+
+```css
+.card      { font-size: 20px; }
+.card-icon { width: 1.5em; height: 1.5em; }   /* 30px inside .card */
+.card-note { font-size: 0.8em; }              /* 16px inside .card */
+```
+
+A rule with a pointer or focus state, such as `:hover`, can set the `font-size` too. Take this rule:
+
+```css
+.card:hover { font-size: 24px; }
+```
+
+While the pointer is over the `.card`, the `.card-icon` above is 36px wide. In `letter-spacing` and
+`word-spacing`, `em` uses the `font-size` declared in the same rule.
 
 ---
 
